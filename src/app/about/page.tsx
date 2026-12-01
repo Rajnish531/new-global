@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Globe2, Users2, ShieldCheck, Rocket } from "lucide-react";
+import { companyStats, differentiators, values } from "@/data/company";
+import { Reveal } from "@/components/site/Reveal";
+import {
+  CTABand,
+  PageHero,
+  SectionHeading,
+} from "@/components/site/primitives";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Global Infosoft is an international software development and IT solutions company building websites, custom software, ERP and CRM systems for growing organisations.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About us"
+        title="Engineering partners for organisations going places"
+        description="Global Infosoft is a software development and IT solutions company. We build the websites, custom applications and business management systems that ambitious organisations run on — and we stay to support them afterwards."
+        image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+      />
+
+      <section className="bg-white py-20 lg:py-24">
+        <div className="gi-container grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Reveal>
+              <SectionHeading
+                tone="light"
+                eyebrow="Our story"
+                title="Built to close the gap between ambition and execution"
+                description="The pattern we kept meeting was the same: growing companies with serious operational complexity, held back by technology that was never shaped for how they work. So we built the company to close that gap."
+              />
+              <div className="gi-text-pretty mt-6 space-y-4 text-[15.5px] leading-relaxed text-brand-slate">
+                <p>
+                  We started with a small, senior team — engineers and designers
+                  who had spent years inside operations rather than only beside
+                  them. That background shaped everything: an insistence on
+                  understanding the process before designing the screen, and a
+                  belief that documentation, security and handover are part of
+                  the product rather than an afterthought.
+                </p>
+                <p>
+                  Today we work with hotels, retailers, travel businesses,
+                  enterprises and growing teams across the USA, UK, Europe and
+                  the Middle East. The work spans corporate websites, custom
+                  applications, ERP and CRM platforms, cloud infrastructure and
+                  ongoing technical support.
+                </p>
+                <p>
+                  What has not changed is the standard we hold ourselves to: a
+                  system should remove work, not relocate it. If it does not,
+                  we would rather change the design.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="overflow-hidden rounded-[22px]">
+              <Image
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80"
+                alt="Global Infosoft team working together in an office"
+                width={1400}
+                height={933}
+                className="h-[340px] w-full object-cover sm:h-[460px]"
+              />
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-4">
+              {companyStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-brand-line bg-brand-cloud p-5"
+                >
+                  <p className="font-display text-[26px] font-extrabold text-ink">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-[12.5px] leading-snug text-brand-slate">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-navy py-20 lg:py-24">
+        <div className="absolute inset-0 gi-grid-lines opacity-70" />
+        <div className="gi-container relative">
+          <Reveal>
+            <SectionHeading
+              eyebrow="What we believe"
+              title="Four principles that shape every engagement"
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((value, i) => (
+              <Reveal key={value.title} delay={i * 0.07}>
+                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.06] text-brand-cyan">
+                    <value.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-[16.5px] font-bold text-white">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/55">
+                    {value.text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="How we operate"
+              title="The differences clients notice"
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {differentiators.map((item, i) => (
+              <Reveal key={item.title} delay={(i % 3) * 0.06}>
+                <div className="h-full rounded-2xl border border-brand-line bg-white p-7">
+                  <p className="font-display text-[12px] font-extrabold tracking-[0.14em] text-brand-blue/70">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 font-display text-[16.5px] font-bold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-brand-slate">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 lg:py-24">
+        <div className="gi-container grid gap-10 lg:grid-cols-3">
+          {[
+            {
+              icon: Globe2,
+              title: "International by default",
+              text: "Distributed delivery with deliberate overlap hours for the USA, UK, Europe and the Middle East. Documentation is written to be understood by someone who was not in the room.",
+            },
+            {
+              icon: Users2,
+              title: "Senior teams only",
+              text: "The people in your kick-off meeting are the people doing the work. We do not sell a senior team and staff the project with a different one.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Confidentiality as standard",
+              text: "We work under NDA before discovery on most engagements, and we are comfortable covering your commercial terms as well as yours.",
+            },
+            {
+              icon: Rocket,
+              title: "Left independent",
+              text: "We hand over source code, infrastructure access and documentation at the end of every project. Being able to leave is part of the value we provide.",
+            },
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={(i % 3) * 0.07}>
+              <div className="h-full rounded-2xl border border-brand-line p-7">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-brand-cyan">
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 font-display text-[16.5px] font-bold text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-brand-slate">
+                  {item.text}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <CTABand
+        title="Let's talk about your organisation"
+        description="A 45-minute discovery call is usually enough for both of us to know whether we are the right fit. No obligation, no slide deck."
+      />
+    </>
+  );
+}

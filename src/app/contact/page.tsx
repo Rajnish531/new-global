@@ -29,8 +29,13 @@ export default function ContactPage() {
     },
     {
       icon: MapPin,
+      label: "Head office",
+      value: `${site.region} — ${site.location}`,
+    },
+    {
+      icon: Globe2,
       label: "Coverage",
-      value: site.location,
+      value: site.coverage,
     },
     {
       icon: Clock,

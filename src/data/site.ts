@@ -4,11 +4,14 @@ export const site = {
   tagline: "Technology That Moves Your Business Forward.",
   description:
     "Global Infosoft builds websites, custom software and business management systems that help companies simplify operations, connect their teams and grow with confidence.",
-  email: "hello@globalinfosoft.com",
-  salesEmail: "projects@globalinfosoft.com",
-  phone: "+1 (000) 000-0000",
-  location: "Serving clients across the USA, UK, Europe and the Middle East",
-  hours: "Monday – Friday, 9:00 – 18:00 (GMT+4)",
+  email: "info@globalinfosofts.com",
+  salesEmail: "info@globalinfosofts.com",
+  phone: "+91-9431515806",
+  location:
+    "Floor 2, House 7, Dayal Apartment, Transport Nagar, Dimna Road, Jamshedpur 831012",
+  region: "Jamshedpur, Jharkhand, India",
+  coverage: "Serving clients across the USA, UK, Europe and the Middle East",
+  hours: "Monday – Saturday, 9:30 – 18:30 (IST)",
   logo: "/brand/global-infosoft-logo.jpg",
   founded: "2015",
 };

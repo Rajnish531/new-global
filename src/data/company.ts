@@ -21,17 +21,32 @@ export const faqs: Faq[] = [
   {
     question: "Do you work with clients outside India?",
     answer:
-      "Yes. We work with organisations across the USA, the UK, Europe, the Middle East and India. We keep a few hours of overlap with each region so conversations land during your working day, we write everything down so nobody depends on being in the room, and we hold scheduled video reviews rather than relying on ad-hoc messages.",
+      "Yes. Most of our engagements are delivered remotely, and we work with client teams in other countries as well as in India. We agree working hours with you so conversations land during your day, we write everything down so nobody depends on being in the room, and we hold scheduled video reviews rather than relying on ad-hoc messages. Where a client is in a different time zone, the first thing we settle is when the overlap window is, so the arrangement is explicit rather than assumed.",
+  },
+  {
+    question: "Can you integrate ERP and CRM with the rest of our business?",
+    answer:
+      "That is usually the point of building them. An ERP that cannot talk to your CRM, accounts package, marketplace or payment provider simply becomes another island of data, and the reconciliation work moves from people to spreadsheets. We design the integration layer first: which system is the source of truth for a customer, an order, a stock level or an invoice, what happens when a record changes, and how conflicts are surfaced rather than silently resolved. We build on documented APIs and webhooks, handle retries and rate limits, and test the failure cases as carefully as the working ones.",
+  },
+  {
+    question: "How do you handle backups and disaster recovery?",
+    answer:
+      "Backups are encrypted, kept off-site and restored on a schedule as a test rather than assumed. An untested backup is a hope, not a safeguard. For systems we operate, we document the recovery point and recovery time objectives, monitor that scheduled jobs have actually run, and keep a rollback path for every production release. On handover we give you the backup policy, the restore procedure and the credentials, so your own provider can continue the cycle without us. We would rather talk about recovery honestly at the start than discover the gaps during an outage.",
+  },
+  {
+    question: "Do you offer website maintenance and ongoing support?",
+    answer:
+      "Yes, and it is the part most websites get wrong. A site that launches and then drifts — outdated content, expired certificates, an unpatched plugin, a broken checkout — does more damage than no website at all. Our maintenance covers hosting and uptime monitoring, dependency and security patching, SSL renewals, backups, content and form checks, and a small number of agreed content changes each month. We also fix the underlying causes rather than patching symptoms, and we report what changed rather than sending a monthly list of meaningless line items.",
   },
   {
     question: "Do you sign NDAs and confidentiality agreements?",
     answer:
-      "Regularly, and before the first substantive conversation where it makes sense. We are also comfortable working under our own mutual agreement that covers your commercial terms as well as confidentiality, which many clients prefer because it settles everything in one document.",
+      "Yes, and we are comfortable doing it before the first substantive conversation. We can sign your NDA as provided, or use our own mutual confidentiality agreement, which many clients prefer because it covers commercial terms as well as confidentiality in a single document. Whichever route you choose, the agreement is in place before we receive detailed information about your business. We do not ask you to send confidential material in an unsecured email thread, and internal access is limited to the people working on your enquiry.",
   },
   {
     question: "Who owns the code and designs?",
     answer:
-      "You do. On final payment, the source code, designs, documentation and infrastructure configuration for the work you commissioned are assigned to you. You receive repository access, credentials and written documentation, so you are never dependent on us to keep your business running.",
+      "You do. On final payment, the source code, designs, documentation and infrastructure configuration for the work you commissioned are assigned to you. You receive repository access, hosting and third-party credentials, and written documentation, so your business never depends on us to keep running. We retain the right to reuse general engineering patterns and non-confidential know-how, but nothing specific to your business, your data or your design. If you would prefer to own each delivery outright rather than waiting for final payment, we can arrange that in the agreement.",
   },
   {
     question: "What happens after launch?",
@@ -46,7 +61,7 @@ export const faqs: Faq[] = [
   {
     question: "Can you work with our existing systems?",
     answer:
-      "Yes, and most projects require it. We start by mapping the dependencies that matter — accounting packages, CRMs, property management platforms, marketplaces, payment providers, internal tools — then integrate deliberately, with a clear written agreement about which system owns which data.",
+      "Yes, and most projects require it. We start by mapping the dependencies that matter — accounting packages, CRMs, property management platforms, marketplaces, payment providers and internal tools — and agree in writing which system owns which data before anything is built. That means duplicated records, conflicting updates and reconciliation work are designed out rather than discovered later. We also review the quality of the data already in those systems, because integration rarely fixes data that was never clean, and we tell you plainly when a legacy system is the real constraint on your outcome.",
   },
   {
     question: "Can you integrate with APIs and third-party services?",

@@ -9,8 +9,8 @@ const pillars = [
     text: "We start with how your operation really works, then design the system around it — not the other way round.",
   },
   {
-    title: "Delivered by senior engineers",
-    text: "Experienced specialists work directly with your team, with no hand-off to a junior bench after the pitch.",
+    title: "The people you meet do the work",
+    text: "The team on your project stays on it, so the context that makes a system work is not lost between phases.",
   },
   {
     title: "Measured in business outcomes",
@@ -44,7 +44,7 @@ export function HomeAbout() {
               </p>
               <div className="mt-4 flex items-center gap-2 text-[11.5px] font-semibold text-brand-blue">
                 <Check className="h-3.5 w-3.5" />
-                NDA-ready &amp; ISO-aligned processes
+                NDA on request &amp; documented processes
               </div>
             </div>
           </div>

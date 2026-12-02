@@ -9,7 +9,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
-import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, itemListLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Portfolio",
@@ -22,13 +22,20 @@ export default function PortfolioPage() {
   return (
     <>
       <JsonLd
-        data={itemListLd(
+        data={
+          [
+          itemListLd(
           projects.map((project) => ({
             name: project.name,
             url: `/portfolio/${project.slug}`,
           })),
           "Global Infosoft portfolio"
-        )}
+        ),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Portfolio" },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Portfolio"

@@ -46,7 +46,7 @@ export function HomeContact() {
                 },
                 {
                   label: "Working with",
-                  value: "India, USA, UK, Europe and the Middle East",
+                  value: "Remote delivery, India and other countries",
                 },
                 {
                   label: "Head office",

@@ -474,8 +474,10 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
       </button>
 
       <p className="mt-4 text-[11.5px] leading-relaxed text-white/35">
-        Your enquiry is stored securely on our servers and emailed to our Jamshedpur
-        team. We reply to every project within one business day. Prefer to talk now?{" "}
+        Your enquiry is written to our project database so it cannot be lost,
+        and emailed to our Jamshedpur team when our mail service is reachable.
+        Either way we read every enquiry and reply within one business day.
+        Prefer to talk now?{" "}
         <a
           href={whatsappHref}
           target="_blank"

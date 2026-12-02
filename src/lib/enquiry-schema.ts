@@ -106,9 +106,9 @@ export const consultationSchema = z.object({
   preferredTime: z
     .string()
     .trim()
-    .min(1, { message: "Please choose a time slot." })
+    .regex(/^\d{2}:\d{2}$/, { message: "Please choose an available time slot." })
     .max(40),
-  timezone: z.string().trim().max(80).optional().default("UTC"),
+  timezone: z.string().trim().max(80).optional().default("IST (UTC+5:30)"),
   notes: z.string().trim().max(1000).optional().default(""),
   /** Honeypot — must stay empty. */
   website: z.string().max(0).optional().default(""),

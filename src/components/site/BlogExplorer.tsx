@@ -18,23 +18,33 @@ export function BlogExplorer({ posts, categories, tags, featuredSlug }: Props) {
   const [category, setCategory] = useState("all");
   const [tag, setTag] = useState("all");
 
+  const categoryName = (slug: string) => {
+    const match = categories.find((item) => item.slug === slug);
+    return match ? match.name : slug;
+  };
+
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return posts.filter((post) => {
-      if (category !== "all" && post.category !== category) return false;
-      if (tag !== "all" && !post.tags.includes(tag)) return false;
-      if (!term) return true;
-      return (
-        post.title.toLowerCase().includes(term) ||
-        post.excerpt.toLowerCase().includes(term) ||
-        post.tags.some((postTag) => postTag.toLowerCase().includes(term)) ||
-        post.body.some((section) =>
-          section.paragraphs.some((paragraph) =>
-            paragraph.toLowerCase().includes(term),
-          ),
-        )
-      );
-    });
+    return [...posts]
+      .sort(
+        (a, b) =>
+          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+      )
+      .filter((post) => {
+        if (category !== "all" && post.category !== category) return false;
+        if (tag !== "all" && !post.tags.includes(tag)) return false;
+        if (!term) return true;
+        return (
+          post.title.toLowerCase().includes(term) ||
+          post.excerpt.toLowerCase().includes(term) ||
+          post.tags.some((postTag) => postTag.toLowerCase().includes(term)) ||
+          post.body.some((section) =>
+            section.paragraphs.some((paragraph) =>
+              paragraph.toLowerCase().includes(term),
+            ),
+          )
+        );
+      });
   }, [posts, query, category, tag]);
 
   const featured =
@@ -184,7 +194,7 @@ export function BlogExplorer({ posts, categories, tags, featuredSlug }: Props) {
           <div className="bg-brand-cloud p-8 lg:p-12">
             <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-semibold uppercase tracking-[0.16em]">
               <span className="rounded-full bg-brand-blue/10 px-3 py-1 text-brand-blue">
-                {featured.category}
+                {categoryName(featured.category)}
               </span>
               <span className="text-brand-slate">{featured.date}</span>
               <span className="text-brand-slate">· {featured.readingTime}</span>
@@ -225,7 +235,7 @@ export function BlogExplorer({ posts, categories, tags, featuredSlug }: Props) {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em]">
-                  <span className="text-brand-blue">{post.category}</span>
+                  <span className="text-brand-blue">{categoryName(post.category)}</span>
                   <span className="text-brand-slate">{post.date}</span>
                 </div>
                 <h3 className="mt-3 font-display text-[17.5px] font-bold leading-snug text-ink transition-colors group-hover:text-brand-blue">

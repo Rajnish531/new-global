@@ -161,19 +161,13 @@ export const industries: Industry[] = [
           "Usually yes. Most property systems expose an API for rates, availability and reservations. We start by checking what yours exposes and what it does not, then design around the gap. If your system has no usable API, we can usually still work through scheduled file exchange or a read-only integration.",
       },
       {
-        question: "Will this replace our channel manager?",
-        answer:
-          "No, and it should not. Your channel manager handles the distribution to booking sites. What we build is the direct channel that sits alongside it, so that guests who come to you directly stay with you.",
+        question: "Will this replace our channel manager?", answer: "No, and it should not. Your channel manager handles distribution to booking sites, and we are not trying to make that redundant. What we build is the direct channel that sits alongside it, so guests who find you themselves, come back through your own site and book at a better rate with a direct relationship. Many properties find that a modest share of direct bookings improves net margin considerably, because you avoid commission on exactly the guests you were already paying to acquire anyway.",
       },
       {
-        question: "How do you handle multiple properties?",
-        answer:
-          "Each property gets its own rates, availability, content and reporting, with a central view for the group. Guests book against the property they want; the group sees occupancy and revenue across all of them.",
+        question: "How do you handle multiple properties?", answer: "Each property gets its own rates, availability, content and reporting, with a central view for the group. Guests book against the property they want, with availability and pricing shown per property and per room type, and the group sees occupancy, revenue and channel performance across all of them in one place. Operationally this matters too: central reservations, consistent rate rules and a shared guest profile make a group far easier to manage than several unrelated websites that each keep their own version of the truth.",
       },
       {
-        question: "Can guests pay a deposit at booking?",
-        answer:
-          "Yes, and it is worth doing. Deposits reduce the cost of no-shows considerably, which matters in hospitality where an empty room cannot be resold on the night.",
+        question: "Can guests pay a deposit at booking?", answer: "Yes, and it is worth doing. Deposits reduce the cost of no-shows considerably, which matters in hospitality where an empty room cannot be resold on the night. We would normally take a deposit at booking, take the balance on arrival or a few days before, and set the terms clearly so there is no argument at check-in. If most of your guests are direct, a smaller deposit with a card guarantee works well. If they often book through intermediaries, collecting by card avoids transfer delays entirely.",
       },
     ],
     caseSlug: "resort-direct-booking-portal",
@@ -309,24 +303,16 @@ export const industries: Industry[] = [
     ],
     faqs: [
       {
-        question: "Can you connect to our existing suppliers?",
-        answer:
-          "In most cases yes. Hotels, transport providers and activity operators increasingly expose APIs, and we work with the ones you already use. Where a supplier does not have an API, we usually connect through a scheduled data exchange rather than leaving it manual.",
+        question: "Can you connect to our existing suppliers?", answer: "In most cases yes. Hotels, transport providers and activity operators increasingly expose APIs, and we work with the ones you already use so your itinerary stays accurate without anyone retyping confirmations. Where a supplier does not have an API, we usually connect through a scheduled data exchange rather than leaving it manual. We will tell you clearly which suppliers are live integrations and which are handled by a person, so your team knows where the reliability lies and can plan the busy season accordingly.",
       },
       {
-        question: "Will clients need to create an account?",
-        answer:
-          "Not to view an itinerary or pay a deposit. We design the client journey so a guest can approve and pay from a link in an email. Accounts only appear when there is a genuine reason for a returning relationship.",
+        question: "Will clients need to create an account?", answer: "Not to view an itinerary or pay a deposit. We design the client journey so a guest can approve and pay from a link in an email, in one or two clicks, without remembering a password. Accounts only appear where there is a genuine reason for a returning relationship, such as a stored profile, loyalty history, repeated bookings or a multi-trip account. Asking someone to register before they have got any value tends to cost more conversions than it gains, so we earn the account rather than demand it.",
       },
       {
-        question: "How do you handle multiple currencies?",
-        answer:
-          "The system stores amounts in a base currency and converts for display, with the conversion rate recorded against each quote so the margin calculation stays accurate. Payment is taken in the currency the traveller chooses where the provider supports it.",
+        question: "How do you handle multiple currencies?", answer: "The system stores amounts in a base currency and converts for display, with the conversion rate recorded against each quote so the margin calculation stays accurate rather than being quietly eroded by later rate movements. Payment is taken in the currency the traveller chooses where the provider supports it, and your settlement currency is confirmed during design. For contracts priced in your home currency we record the rate used at the point of booking, which makes a later disagreement about what was agreed straightforward to resolve.",
       },
       {
-        question: "Can clients pay in instalments?",
-        answer:
-          "Yes. A deposit and balance structure is common and straightforward to support, including automatic reminders for the outstanding balance before departure.",
+        question: "Can clients pay in instalments?", answer: "Yes. A deposit and balance structure is common and straightforward to support, including automatic reminders for the outstanding balance before departure, a clear record of what is paid and when, and a defined policy for refunds and cancellations shown before the guest commits. We agree the percentages and timings with you before building, and we keep the payment step simple so the second instalment is easy to complete. The goal is that the balance is paid on time without anyone having to chase it by hand.",
       },
     ],
     caseSlug: "b2b-crm-sales-automation",
@@ -467,19 +453,13 @@ export const industries: Industry[] = [
           "Shopify is the right call when your catalogue is straightforward and the standard themes meet your needs — it gets you trading quickly and cheaply. A custom build earns its cost when your products are complex, your pricing or stock rules are unusual, your brand needs a design the templates cannot reach, or when you need specific connections to your warehouse and ERP. We work with both and will recommend whichever gets you the right result.",
       },
       {
-        question: "How do you handle a busy trading period?",
-        answer:
-          "We test it before it happens. Load testing on the browse, basket and checkout path, with the caching and rate limits tuned, means the sale is not the first time those paths carry real traffic. We also agree what happens if something does fail.",
+        question: "How do you handle a busy trading period?", answer: "We test it before it happens. Load testing on the browse, basket and checkout path, with caching and rate limits tuned, means the sale is not the first time those paths carry real traffic. We also agree what happens if something does fail: what the customer sees, whether an order is preserved, how the team is alerted, and who decides to pause the campaign. That last part matters as much as the technical work, because a sale that fails silently is worse than a full stop that everyone is watching for.",
       },
       {
-        question: "Can the store talk to our existing stock system?",
-        answer:
-          "Yes, and it should. If you already have stock in an ERP or warehouse system, that remains the source of truth and the store reads from it. A separate stock system in the website is how overselling happens.",
+        question: "Can the store talk to our existing stock system?", answer: "Yes, and it should. If you already have stock in an ERP or warehouse system, that remains the source of truth and the store reads from it, while orders and returns flow back. A separate stock system inside the website is how overselling happens, and an oversold product on a busy day costs you a cancellation, a bad review and a customer you cannot get back. Where the source system only offers exports, we use a scheduled exchange with reconciliation so the numbers are checked rather than assumed.",
       },
       {
-        question: "Do you handle international selling and tax?",
-        answer:
-          "Yes. We configure tax and shipping by destination, integrate the payment methods your customers use in each market, and check the customer-facing policies your payment provider and the relevant law require before launch.",
+        question: "Do you handle international selling and tax?", answer: "Yes. We configure tax and shipping by destination, integrate the payment methods your customers use in each market, and check the customer-facing policies your payment provider and the relevant law require before launch. That usually means displaying prices clearly, stating who bears the cost of duties, and handling refunds and returns in a way that matches the rules of each market. Where tax thresholds or registration obligations exist, we flag them as something for your accountant rather than pretending software decides the answer.",
       },
     ],
     caseSlug: "retail-erp-warehouse-dashboard",
@@ -557,7 +537,7 @@ export const industries: Industry[] = [
       {
         title: "Team extension",
         description:
-          "Senior engineers embedded alongside your team, bringing review, testing and process without imposing a heavyweight methodology.",
+          "Engineers embedded alongside your team, bringing review, testing and process without imposing a heavyweight methodology.",
       },
     ],
     approachTitle: "How we approach startup work",
@@ -615,24 +595,16 @@ export const industries: Industry[] = [
     ],
     faqs: [
       {
-        question: "How do you keep costs manageable for an early-stage company?",
-        answer:
-          "We scope tightly, work in short cycles and build on infrastructure that starts inexpensive. You can change direction after two weeks having spent two weeks, rather than after six months. We will also tell you when something you have asked for is not worth building yet.",
+        question: "How do you keep costs manageable for an early-stage company?", answer: "We scope tightly, work in short cycles and build on infrastructure that starts inexpensive. You can change direction after two weeks having spent two weeks, rather than after six months and a large sum. We will also tell you when something you have asked for is not worth building yet, which is uncomfortable in the moment and usually saves real money later. Infrastructure is a good example: we start with a managed service that is cheap to run and easy to change, and only move to something more elaborate when the load or the requirement justifies it.",
       },
       {
-        question: "Will the code be suitable to raise against or to hand to a later team?",
-        answer:
-          "Yes. That is part of how we build rather than something added later: structured code, automated tests, version control discipline and a deployment pipeline from the beginning. When due diligence arrives, we can produce the documentation and walk an investor or acquirer through it.",
+        question: "Will the code be suitable to raise against or to hand to a later team?", answer: "Yes. That is part of how we build rather than something added later: structured code, automated tests, version control discipline and a deployment pipeline from the beginning. When due diligence arrives we can produce the documentation, show the commit history and walk an investor or acquirer through the architecture and the test coverage without preparing it on the spot. It also protects you as a customer, because if you decide not to continue with us, another team can read the code and take it on, which is rarely true of small agency projects.",
       },
       {
-        question: "Can you work with our existing technical co-founder or team?",
-        answer:
-          "Yes, and we prefer it. Our role is usually to complement rather than replace — adding delivery capacity, senior review and the engineering practices a small team does not have time to build.",
+        question: "Can you work with our existing technical co-founder or team?", answer: "Yes, and we prefer it. Our role is usually to complement rather than replace, adding delivery capacity, senior review and the engineering practices a small team does not have time to build, such as automated testing, deployment pipelines and incident handling. We are explicit about which parts we own, and we work in the same repository, with the same tools and the same standups, so there is no second set of facts and no communication gap. If your team is strong enough, we can take on a defined piece of the roadmap and let you own the rest.",
       },
       {
-        question: "What happens if the product changes direction?",
-        answer:
-          "That is expected and it is what the short cycles are for. Architecture decisions are recorded as they are made so the reasoning survives a pivot, and we keep the layers loosely coupled so the parts you no longer need can be removed without a rewrite.",
+        question: "What happens if the product changes direction?", answer: "That is expected, and it is what the short cycles are for. Architecture decisions are recorded as they are made, so the reasoning survives a pivot instead of being rediscovered from scratch. We keep the layers loosely coupled, so parts you no longer need can be removed without a rewrite, and we avoid building ahead of what you have actually confirmed. A pivot then usually means redirecting effort rather than restarting, and we will be straight with you about which parts of the earlier work genuinely carry over and which do not.",
       },
     ],
     caseSlug: "ecommerce-storefront-and-checkout",
@@ -773,9 +745,7 @@ export const industries: Industry[] = [
           "Not if it is scoped properly. The first project we do together is usually small: one process, fixed properly, with a visible result inside a couple of months. Systems only get heavy if they are built as if the business were large from day one, and we do not recommend that.",
       },
       {
-        question: "Can we start with just a website?",
-        answer:
-          "Yes, and often it makes sense to. A good website with structured enquiry handling is a legitimate first step, and it is where most of the immediate value is. We will tell you honestly if that is enough for now.",
+        question: "Can we start with just a website?", answer: "Yes, and often it makes sense to. A good website with structured enquiry handling is a legitimate first step, and it is where most of the immediate value usually sits, because leads that arrive clearly and get responded to promptly convert better than leads lost in an inbox. We will tell you honestly if that is enough for now. Sometimes a business needs an internal tool rather than a website, and in that case we will say so rather than take on a project that will not move the number that matters.",
       },
       {
         question: "What does this cost relative to a subscription tool?",
@@ -783,9 +753,7 @@ export const industries: Industry[] = [
           "Custom work costs more up front and usually costs less over time, because it fits rather than fights. The honest comparison is against the hours your team currently spends working around the software, which is usually the larger number. We can present it either way so you can decide with the real figures.",
       },
       {
-        question: "Do we need an internal IT person to manage this?",
-        answer:
-          "No. Every system we build is designed to be administered by a business user with a bit of training. If we conclude you do need somebody in that role, we will tell you — and we can help you find them.",
+        question: "Do we need an internal IT person to manage this?", answer: "No. Every system we build is designed to be administered by a business user with a bit of training, because the people who understand the work are rarely the people with the time to learn administration. That means sensible defaults, roles rather than raw permission lists, and a setup that does not need a specialist to operate. If we conclude you do need somebody in that role, usually because of scale, compliance or genuinely complex operations, we will tell you plainly and can help you find and prepare them.",
       },
     ],
     caseSlug: "b2b-crm-sales-automation",
@@ -922,24 +890,16 @@ export const industries: Industry[] = [
     ],
     faqs: [
       {
-        question: "Can you work within our procurement and vendor process?",
-        answer:
-          "Yes. We are comfortable with security questionnaires, architecture review panels, background checks and vendor onboarding. We will return the paperwork honestly, and where we cannot meet a requirement we will say so before you have committed to anything.",
+        question: "Can you work within our procurement and vendor process?", answer: "Yes. We are comfortable with security questionnaires, architecture review panels, background checks and vendor onboarding processes, and we will return the paperwork honestly rather than optimistically. Where we cannot meet a requirement, we will say so before you have committed to anything, so you are not left with a surprise later. Our own documentation is written for this purpose: the data flows, the retention rules and the access model are described clearly enough for your team or your auditors to review without asking us for a translation.",
       },
       {
-        question: "How do you handle data residency requirements?",
-        answer:
-          "We deploy in the regions you require and keep data in the jurisdiction you specify. Where a feature needs to be evaluated against a residency constraint — an email provider, an error-tracking service — we will identify it during design rather than at launch.",
+        question: "How do you handle data residency requirements?", answer: "We deploy in the regions you require and keep the data in the jurisdiction you specify, and we will confirm the actual region in writing rather than implying it. Where a feature needs to be evaluated against a residency constraint, such as an email provider, an error-tracking service or a support tool, we identify it during design rather than at launch. Some jurisdictions also place limits on transferring certain data abroad even when the primary system is local, and those are the cases worth documenting early, before any data has been collected.",
       },
       {
-        question: "Do you work alongside internal IT teams?",
-        answer:
-          "Frequently. We can lead a workstream, supply specialist capability such as integration or data engineering, or work as an extension of your existing team. We are explicit about which parts we own and which we support.",
+        question: "Do you work alongside internal IT teams?", answer: "Frequently. We can lead a workstream, supply specialist capability such as integration or data engineering, or work as an extension of your existing team. We are explicit about which parts we own and which we support, and we work in your tools, in your repositories and in your ceremonies rather than running a parallel process you have to reconcile. This arrangement works particularly well when your internal team knows the domain deeply and the specialist capability is the gap. It also means your team builds familiarity with the system, which matters for the day we are no longer involved.",
       },
       {
-        question: "What happens to the old systems?",
-        answer:
-          "Decommissioning is planned from the beginning, not left at the end. We define what has to be migrated, what can be retired, what must be retained for audit, and we document the data so that the decision is defensible later.",
+        question: "What happens to the old systems?", answer: "Decommissioning is planned from the beginning, not left at the end. We define what has to be migrated, what can be retired, what must be retained for audit, and in what order things switch over, so nothing critical is left running on a system nobody is maintaining. The data is documented and exported in a durable format before the old system is switched off, and access to it is removed properly rather than left open by habit. A clean retirement is also where the cost savings usually appear, because running two systems is rarely free.",
       },
     ],
     caseSlug: "retail-erp-warehouse-dashboard",
@@ -1080,19 +1040,13 @@ export const industries: Industry[] = [
           "It is used when it removes work from the client as well as from you. If the portal only exists for us to upload files into, it will not be. We design it so a client can do the thing they came to you to do, and the administrative benefit follows from that.",
       },
       {
-        question: "How do you handle confidential client material?",
-        answer:
-          "Documents are encrypted in transit and at rest, access is granted per client and per role, and every view is logged. Where a client has contractual requirements we work to them as a baseline rather than as an upgrade.",
+        question: "How do you handle confidential client material?", answer: "Documents are encrypted in transit and at rest, access is granted per client and per role, and every view is logged. Where a client has contractual requirements, we work to them as a baseline rather than as an upgrade to be negotiated later. For work involving identifiable client records we limit who can see the material, keep it out of shared development environments where possible, and remove working copies once the task is complete. We would also be willing to sign a confidentiality agreement covering the engagement, if that is what your own process expects.",
       },
       {
-        question: "Can this integrate with our accounting software?",
-        answer:
-          "Yes. We usually connect billing and time capture to the accounting package the practice already runs, so time captured in the practice system flows straight into invoicing without being re-entered.",
+        question: "Can this integrate with our accounting software?", answer: "Yes. We usually connect billing and time capture to the accounting package the practice already runs, so time captured in the practice system flows straight into invoicing without being re-entered by somebody at the end of the month. The same applies to expenses, retainer renewals and trust accounting, where the reconciliation rules matter and the package that already holds the history should keep holding it. Where the integration is not straightforward, we will tell you what is realistic and what will still need a manual step rather than promise automation that breaks at month end.",
       },
       {
-        question: "What if we are a very small team?",
-        answer:
-          "That is a common starting point. We would begin with the client portal and document handling — the two areas that take the most time and carry the most risk — and add workflow automation once those are working.",
+        question: "What if we are a very small team?", answer: "That is a common starting point, and we will not push you toward a bigger system than you need. We would begin with the client portal and document handling, the two areas that take the most time and carry the most risk, and add workflow automation once those are working reliably. Small teams usually benefit most from removing duplicate entry and chasing, not from features they will never use. As you grow, the same foundation should extend, and we keep the design simple enough that a small number of people can hold it in their heads.",
       },
     ],
     caseSlug: "b2b-crm-sales-automation",

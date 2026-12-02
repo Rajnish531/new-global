@@ -64,7 +64,9 @@ export const consultations = pgTable(
     service: varchar("service", { length: 160 }).notNull(),
     preferredDate: varchar("preferred_date", { length: 40 }).notNull(),
     preferredTime: varchar("preferred_time", { length: 40 }).notNull(),
-    timezone: varchar("timezone", { length: 80 }).notNull().default("UTC"),
+    /** Exact slot start instant (UTC). The unique index below prevents double booking. */
+    slotStart: timestamp("slot_start", { withTimezone: true }).notNull(),
+    timezone: varchar("timezone", { length: 80 }).notNull().default("IST (UTC+5:30)"),
     notes: text("notes"),
     status: varchar("status", { length: 24 }).notNull().default("requested"),
     emailDelivered: boolean("email_delivered").notNull().default(false),

@@ -6,7 +6,7 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Technologies",
@@ -51,6 +51,12 @@ const principles = [
 export default function TechnologiesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Technologies" },
+          ])}
+      />
       <PageHero
         eyebrow="Technologies"
         title="A stack chosen for the years after launch"

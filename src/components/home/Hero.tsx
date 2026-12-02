@@ -42,21 +42,21 @@ export function Hero() {
           </div>
 
           <h1 className="gi-text-balance mt-7 font-display text-[36px] font-extrabold leading-[1.06] text-white sm:text-[50px] lg:text-[60px]">
-            Software That Works{" "}
+            Software That Fits{" "}
             <span className="relative whitespace-nowrap">
               <span className="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-magenta bg-clip-text text-transparent">
                 the Way Your
               </span>{" "}
             </span>
-            Business Does.
+            Business Works.
           </h1>
 
           <p className="gi-text-pretty mt-6 max-w-xl text-[16px] leading-relaxed text-white/62 sm:text-[17.5px]">
-            We help businesses build better websites, simplify daily operations
-            and bring their systems together through practical software
-            solutions. From custom web applications and ERP platforms to CRM
-            systems and digital marketing, we work closely with you to solve
-            real business problems.
+            We build websites, business software and digital solutions that help
+            companies manage their work more effectively. Whether you need a
+            professional website, a custom ERP system, a CRM platform or a
+            complete business application, we work with you to find the right
+            solution.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -68,10 +68,27 @@ export function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/services"
+              href="/portfolio"
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.03] px-7 py-4 text-[15px] font-semibold text-white/85 backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:bg-white/[0.07] hover:text-white"
             >
-              Explore Our Solutions
+              View Our Work
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/45">
+            <Link
+              href="/services"
+              className="underline-offset-4 transition-colors hover:text-brand-cyan hover:underline"
+            >
+              Browse all ten services
+            </Link>
+            <span className="h-1 w-1 rounded-full bg-white/20" />
+            <Link
+              href="/contact#consultation"
+              className="underline-offset-4 transition-colors hover:text-brand-cyan hover:underline"
+            >
+              Book a free consultation
             </Link>
           </div>
 

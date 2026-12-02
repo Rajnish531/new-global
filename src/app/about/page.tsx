@@ -14,7 +14,7 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About Us",
@@ -26,6 +26,12 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "About Us" },
+          ])}
+      />
       <PageHero
         eyebrow="About us"
         title="Engineering partners for organisations going places"
@@ -46,8 +52,8 @@ export default function AboutPage() {
               />
               <div className="gi-text-pretty mt-6 space-y-4 text-[15.5px] leading-relaxed text-brand-slate">
                 <p>
-                  We started with a small, senior team — engineers and designers
-                  who had spent years inside operations rather than only beside
+                  We started with a small team of engineers and designers who
+                  had spent years inside operations rather than only beside
                   them. That background shaped everything: an insistence on
                   understanding the process before designing the screen, and a
                   belief that documentation, security and handover are part of
@@ -55,10 +61,11 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Today we work with hotels, retailers, travel businesses,
-                  enterprises and growing teams across India, the USA, UK,
-                  Europe and the Middle East. The work spans corporate websites,
-                  custom applications, ERP and CRM platforms, cloud
-                  infrastructure and ongoing technical support.
+                  enterprises and growing teams. Most of our engagements are
+                  delivered remotely from India, with client teams in several
+                  time zones. The work spans corporate websites, custom
+                  applications, ERP and CRM platforms, cloud infrastructure and
+                  ongoing technical support.
                 </p>
                 <p>
                   What has not changed is the standard we hold ourselves to: a
@@ -86,8 +93,8 @@ export default function AboutPage() {
                   text: "Strategy, design, engineering and delivery sit together, so there is no handover between a promise made and a promise delivered.",
                 },
                 {
-                  title: "Senior people on the work",
-                  text: "The engineers in your kick-off call are the engineers writing the code. We do not sell a senior team and staff the project differently.",
+                  title: "The people you meet do the work",
+                  text: "The engineers in your kick-off call are the engineers writing the code. Nobody is promoted onto your project after the sales conversation.",
                 },
                 {
                   title: "Documented and handed over",
@@ -176,13 +183,13 @@ export default function AboutPage() {
           {[
             {
               icon: Globe2,
-              title: "International by default",
-              text: "Headquartered in Jamshedpur, India, delivering remotely with deliberate overlap hours for the USA, UK, Europe and the Middle East. Documentation is written to be understood by someone who was not in the room.",
+              title: "Built for remote collaboration",
+              text: "Based in Jamshedpur, India, working with client teams across time zones. Calls, written updates and documentation are structured so someone who was not in the room can pick it up.",
             },
             {
               icon: Users2,
-              title: "Senior teams only",
-              text: "The people in your kick-off meeting are the people doing the work. We do not sell a senior team and staff the project with a different one.",
+              title: "Small, accountable teams",
+              text: "You work directly with the people doing the work. The team on a project stays on it, so the context that makes a system work is not lost between phases.",
             },
             {
               icon: ShieldCheck,

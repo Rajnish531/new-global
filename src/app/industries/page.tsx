@@ -9,7 +9,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
-import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, itemListLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Industries",
@@ -22,13 +22,20 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd
-        data={itemListLd(
+        data={
+          [
+          itemListLd(
           industries.map((industry) => ({
             name: industry.name,
             url: `/industries/${industry.slug}`,
           })),
           "Industries served by Global Infosoft"
-        )}
+        ),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Industries" },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Industries"

@@ -1,7 +1,7 @@
 export const site = {
   name: "Global Infosoft",
   legalName: "Global Infosoft",
-  tagline: "Software That Works the Way Your Business Does.",
+  tagline: "Software That Fits the Way Your Business Works.",
   description:
     "Global Infosoft builds websites, custom software and business management systems that help companies simplify operations, connect their teams and grow with confidence.",
   email: "info@globalinfosofts.com",
@@ -17,10 +17,10 @@ export const site = {
   postalCode: "831012",
   country: "India",
   countryCode: "IN",
-  coverage: "Serving clients across India, the USA, UK, Europe and the Middle East",
+  coverage:
+    "Remote delivery for clients in India and other countries, from our base in Jamshedpur",
   hours: "Monday – Saturday, 9:30 – 18:30 (IST)",
   logo: "/brand/global-infosoft-logo.jpg",
-  founded: "2015",
 };
 
 export type NavItem = {

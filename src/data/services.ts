@@ -206,24 +206,16 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        question: "How long does a website take?",
-        answer:
-          "A focused marketing or corporate site usually takes four to eight weeks from brief to launch. A larger site with multiple languages or a full content platform takes longer — we will tell you the realistic range after the first call, not the optimistic one.",
+        question: "How long does a website take?", answer: "It depends on the scope, and we will tell you the realistic range after the first call rather than quoting an optimistic one. A focused marketing or corporate website usually takes four to eight weeks from brief to launch, including content gathering, design, build, review rounds and testing. A larger site with many pages, multiple languages or a full content management platform takes longer, typically ten to sixteen weeks. If a deadline is fixed, say so early, because we can sometimes narrow the first release to the pages that matter most and add the rest afterwards.",
       },
       {
-        question: "Can we keep the design we already have?",
-        answer:
-          "If your current design still works for your audience, we can build to it. More often we find that the existing design was produced for a different business or a different era, and we would rather build something that suits how you operate now.",
+        question: "Can we keep the design we already have?", answer: "Yes, we can build to the design you already have, and where the design is sound that is a sensible way to keep the project focused. More often we find the existing design was made for a different business or a different era, and we would rather build something that fits how you operate now. Either way we will say what we would keep and what we would change, with the reasoning explained, so the decision stays yours rather than ours. We can also work from a competitor's site as a general reference, provided the result is your own design.",
       },
       {
-        question: "Will our team be able to update the content?",
-        answer:
-          "Yes. We set up the CMS around how your team already works, give training, and leave written instructions. If you would rather we ran it for you, that is available as a support arrangement.",
+        question: "Will our team be able to update the content?", answer: "Yes. We set up the content management system around how your team already works, so editing a page feels like updating a document rather than editing a template. We include a hands-on training session with the people who will use it, plus short written instructions and a recording of the common tasks. If your team would rather not deal with it at all, we can run content updates for you as part of a support arrangement, and you can change that arrangement whenever you want.",
       },
       {
-        question: "Do you write the website copy?",
-        answer:
-          "We can. Many clients have no in-house writer, so we research the subject, draft the pages and edit them with you. We also work happily with copy you or your marketing team have written.",
+        question: "Do you write the website copy?", answer: "We can, and many clients appreciate it because writing about your own business is harder than it looks and time is short. We research the subject, interview the people who know it best, draft the pages and then edit them together with you. We are equally happy working with copy your marketing team or a freelance writer has produced, where our focus is structure, clarity, tone and search intent. Whichever route you take, someone with real knowledge of your business reviews the final words before they go live.",
       },
     ],
     delivery: [
@@ -408,14 +400,10 @@ export const services: Service[] = [
           "We agree a scope in writing before we start, and we work in two-week cycles against it. Anything new goes through change control so it is priced and scheduled rather than quietly absorbed. If the original scope turns out to be wrong, that is a conversation in week two, not week forty.",
       },
       {
-        question: "Who owns the code at the end?",
-        answer:
-          "You do. On final payment the source code, designs, infrastructure configuration and documentation are assigned to you. If you later want to work with a different agency, they can pick it up — we write the documentation so that this is possible.",
+        question: "Who owns the code at the end?", answer: "You do. On final payment, the source code, design files, infrastructure configuration, database schema and documentation are assigned to you in writing. You can host it, extend it, or take it to another agency, and they can pick it up without a difficult handover. We build with that in mind from the start: meaningful naming, version control history and setup documentation that explains how the pieces fit together. We also record a walkthrough so the person inheriting the work is not starting from nothing.",
       },
       {
-        question: "Can you work with our existing software?",
-        answer:
-          "Yes, and most projects require it. We start by mapping what you already run, then integrate deliberately with clear agreement about which system owns which data.",
+        question: "Can you work with our existing software?", answer: "Yes, and most projects require it. A new system rarely replaces everything at once, so the first task is to map what you already run, including the accounting package, the CRM and the spreadsheet that quietly runs half the business, and agree which system owns which data. Then we integrate deliberately, using documented interfaces where they exist and a controlled data exchange where they do not. The goal is that your team does not enter the same customer, order or invoice twice, and nobody is left maintaining two conflicting versions of the truth.",
       },
     ],
     delivery: [
@@ -595,19 +583,13 @@ export const services: Service[] = [
           "ERP is the largest type of project we run, and it should be treated as a programme rather than a single build. Most clients start with one module that solves the worst problem — often inventory or purchasing — and add from there. Trying to replace everything at once is how ERP programmes lose momentum.",
       },
       {
-        question: "How long before we see value?",
-        answer:
-          "Most clients get value from the first phase, which typically runs eight to twelve weeks. We design each phase to remove a specific pain rather than to complete a module list, so you are not waiting a year for the benefits to start.",
+        question: "How long before we see value?", answer: "Most clients get value from the first phase, which typically runs eight to twelve weeks. We design each phase to remove a specific, felt pain such as fewer spreadsheet errors, faster order handling, or a website that finally generates enquiries, rather than to complete a module list. That way you are not waiting a year for benefits to start, and if priorities change the work already done still counts. We also agree what success looks like at the start of each phase, so there is a fair way to judge whether it was worth doing.",
       },
       {
-        question: "Can it handle more than one company or currency?",
-        answer:
-          "Yes. Multi-entity and multi-currency support is built in from the start rather than retrofitted. We would rather know about the holding company structure and the currency you invoice in on day one.",
+        question: "Can it handle more than one company or currency?", answer: "Yes. Multi-entity and multi-currency support is designed in from the start rather than retrofitted later, which is cheaper and far less risky. We would rather know about your holding company structure, the currencies you invoice in and the legal entities you report across on day one. Amounts are stored in a base currency with the conversion rate recorded against each transaction, so reporting stays accurate even when rates move. If a requirement is genuinely new, we will flag it during design rather than surprise you at go-live.",
       },
       {
-        question: "What about our accountant?",
-        answer:
-          "We involve them during the design phase rather than at handover. Ledger structure, tax treatment and close procedures get reviewed by the person who signs the accounts, because they are the one who has to live with the result.",
+        question: "What about our accountant?", answer: "We involve your accountant during the design phase rather than at handover, because they are the person who has to live with the result. Ledger structure, tax treatment, period close procedures, audit trail and the reports they expect to see all get reviewed by them while things are still changeable. Adjusting a report design in week three is a conversation; adjusting it after three months of data has been entered is a project. We also document the accounting logic so it stays consistent when the people responsible for it change.",
       },
     ],
     delivery: [
@@ -792,14 +774,10 @@ export const services: Service[] = [
           "Adoption is a design problem, not a training problem. We design the daily actions to take seconds, keep the number of fields low, and make the CRM the easiest place to find what you need. Teams that were previously managing things in spreadsheets usually adopt faster than expected once the spreadsheet has been replaced.",
       },
       {
-        question: "Can it connect to our accounting or stock system?",
-        answer:
-          "Yes. Customer records, price lists, stock availability and credit limits are usually read from the system that already owns them, so nobody has to maintain the same customer twice.",
+        question: "Can it connect to our accounting or stock system?", answer: "Yes. Customer records, price lists, stock availability and credit limits are usually read from the system that already owns them, rather than copied into a second place where they will drift. We map the interfaces that exist, agree which direction data flows and what happens when a record changes, then build the integration with proper error handling and logging. If the target system does not expose an interface, a scheduled import or export usually works. The result is that nobody maintains the same customer or price list twice.",
       },
       {
-        question: "Can you migrate our existing contacts?",
-        answer:
-          "Yes. We clean and import existing records as part of the project, and we show you what was merged, what was rejected and why — so the first month does not start with an argument about missing data.",
+        question: "Can you migrate our existing contacts?", answer: "Yes, and it is included rather than billed as an extra. We clean and import your existing records as part of the project, and we show you what was merged, what was rejected and why, so the first month does not start with an argument about missing or duplicated data. We work in a staging area first, check counts and totals against the source, and keep the original export until you have signed off. For very large datasets we agree the batch plan and the point at which we move from test runs to the live import.",
       },
     ],
     delivery: [
@@ -978,19 +956,13 @@ export const services: Service[] = [
           "If customers need to be reminded to come back, work offline, scan things or use device sensors such as camera and GPS, an app earns its place. If the only requirement is to view information or submit a form, a well-built responsive website is cheaper and easier to maintain. We will tell you which one you need, including when the answer is the website.",
       },
       {
-        question: "How long does a mobile app take?",
-        answer:
-          "A focused application with a clear core function usually takes eight to twelve weeks from brief to store submission. Apps with substantial back-end work, or several integrations, take longer. We will give you a range once we have understood the scope.",
+        question: "How long does a mobile app take?", answer: "A focused application with a clear core function usually takes eight to twelve weeks from brief to store submission, including design, build, internal testing, a short field trial and the submission and review process at each store. Apps with substantial back-end work, several integrations or hardware features take longer, and we will give you a range once we understand the scope. We would also rather build one version people use than two versions sitting on a store shelf, so we often launch with a single platform first and add the second once the first is proven.",
       },
       {
-        question: "Will it work without internet?",
-        answer:
-          "Yes — we build mobile applications offline-first by default for field use. Data is captured locally and synced when the connection returns, and conflicts are resolved with a rule we agree in advance rather than losing someone's work.",
+        question: "Will it work without internet?", answer: "Yes. We build mobile applications offline-first by default when the work involves field teams, drivers, site visits or anywhere the connection is unreliable. Data is captured on the device and synchronised when the connection returns, and conflicts are resolved by a rule we agree with you in advance rather than by whichever device happened to sync last. Nothing is lost in the meantime. We also give you a realistic view of what does and does not work offline, so nobody expects a screen that genuinely needs a live server response while out of range.",
       },
       {
-        question: "Do we need both iOS and Android?",
-        answer:
-          "It depends on your users rather than on us. We will look at your audience, your team's devices and your customer base, and recommend starting with the one that matters. If both are needed, cross-platform development keeps them consistent and keeps the cost down.",
+        question: "Do we need both iOS and Android?", answer: "It depends on your users rather than on us. We will look at your audience, the devices your own team carries and the devices your customers own, and recommend starting with the platform that matters. For internal tools used by a company-issued fleet that is often a single platform. For anything customer-facing, both are usually expected, and cross-platform development keeps the two versions consistent in behaviour and appearance while keeping the cost and the maintenance effort lower than building them separately.",
       },
     ],
     delivery: [
@@ -1170,19 +1142,13 @@ export const services: Service[] = [
           "Shopify is an excellent choice when your catalogue is straightforward and the standard checkout and themes meet your needs — and it gets you trading quickly. A custom store earns its cost when your products are complex, your pricing or stock rules are unusual, your brand needs a design the templates cannot reach, or when you need to connect several back-end systems in a specific way. We work with both, and we will recommend the option that gets you the result rather than the one that gets us the most interesting project.",
       },
       {
-        question: "How long does an online store take?",
-        answer:
-          "A focused store with a straightforward catalogue usually takes six to ten weeks. Custom design work, multi-channel stock, complex shipping rules or integrations with an ERP or warehouse push that out — usually to twelve to sixteen weeks.",
+        question: "How long does an online store take?", answer: "A focused store with a straightforward catalogue usually takes six to ten weeks from brief to launch. Custom design work, multi-channel stock, complex shipping and tax rules, or integrations with an ERP or warehouse system push that out, usually to twelve to sixteen weeks. The variable that most often changes the estimate is not the number of products but how many systems the order touches, so we map your catalogue, payments, shipping and stock in the first conversation and give you a realistic range based on that.",
       },
       {
-        question: "Can you connect our existing stock system?",
-        answer:
-          "Yes. Most established retailers already have stock somewhere reliable — an ERP, a warehouse system or a marketplace. We connect to it and treat it as the source of truth, so the website never becomes a second place where stock numbers live.",
+        question: "Can you connect our existing stock system?", answer: "Yes. Most established retailers already have stock somewhere reliable, whether that is an ERP, a warehouse system or a marketplace, so we connect to that and treat it as the source of truth. The website reads availability and writes orders back, and the store never becomes a second place where stock numbers live. Where the source system only provides exports, we use a scheduled exchange with reconciliation. We also plan for the awkward cases in advance, because partial refunds, split shipments and returns are where stock integrations usually break first.",
       },
       {
-        question: "How do you handle payments for international customers?",
-        answer:
-          "We integrate the payment providers your customers actually use in each market, configure tax and shipping by destination, and check the customer-facing policies your provider and the relevant law require before launch.",
+        question: "How do you handle payments for international customers?", answer: "We integrate the payment providers your customers actually use in each market, configure tax and shipping by destination, and check the customer-facing policies your provider and the relevant law require before launch. That includes what your customers must be told at the point of payment, how refunds and chargebacks are handled, and which currencies you can settle in. We avoid building a payment flow around a single provider when your buyers do not use it. You keep the merchant relationship and the funds; we build the integration and the parts that make money movement less confusing.",
       },
     ],
     delivery: [
@@ -1363,19 +1329,13 @@ export const services: Service[] = [
           "Sometimes, and not always. Moving a stable workload without changing how it is used rarely saves much, and sometimes costs more once the cloud overheads are counted. Where the savings usually come from is retiring unused capacity, right-sizing, better utilisation and removing the hardware refresh cycle. Our assessment gives you a costed answer before you commit, including the case where staying put is the better decision.",
       },
       {
-        question: "How do we avoid a failed migration?",
-        answer:
-          "By never doing it in one step. We rehearse each phase, verify the data afterwards, keep a rollback path and migrate the least critical component first. If anything looks wrong, we stop and roll back while the old system is still there.",
+        question: "How do we avoid a failed migration?", answer: "By never doing it in one step. We rehearse each phase, verify the data afterwards, keep a rollback path and migrate the least critical component first, so the old system stays available until the new one has proved itself. Before any cut-over we agree a checklist and a point of no return, run a full rehearsal on a copy of production data, and compare totals against the source until they agree. If anything looks wrong we stop and roll back while the old system is still there. A planned rollback is not a failure; it is why the plan works.",
       },
       {
-        question: "Do you provide 24/7 monitoring?",
-        answer:
-          "We can, as an ongoing managed service with defined response times and a named on-call rotation. Plenty of clients prefer business-hours cover with proper alerting, which is usually the better value for their size. We will recommend what your actual risk profile justifies.",
+        question: "Do you provide 24/7 monitoring?", answer: "We can, as an ongoing managed service with defined response times and a named on-call rotation. Plenty of clients prefer business-hours cover with proper alerting, which is usually better value for their size. What we recommend is based on your actual risk profile rather than on a package: how quickly an outage would cost you money, whether anyone is awake to notice, and what your recovery time objective really is. We will say plainly when round-the-clock cover is not worth the cost, and what we would monitor on your behalf instead.",
       },
       {
-        question: "Can you work with our current provider?",
-        answer:
-          "Yes. We are not attached to a single cloud provider, and we will work with whichever one you are on if it is the right fit — sometimes the most useful thing we can do is help you stay where you are and fix what is wrong with it.",
+        question: "Can you work with our current provider?", answer: "Yes. We are not attached to a single cloud provider, and we will work with whichever one you are on if it is the right fit, because sometimes the most useful thing we can do is help you stay where you are and fix what is wrong with it rather than move you to a platform we happen to prefer. We will review your current setup for cost, reliability and security, and explain the trade-offs before recommending a change. If a migration is justified we plan it properly, and if it is not, we will say so.",
       },
     ],
     delivery: [
@@ -1554,19 +1514,13 @@ export const services: Service[] = [
           "It depends on the contract, and it is written down before we start. A typical business-hours agreement is one hour for critical issues and four working hours for everything else, with 24/7 cover available where the business genuinely cannot absorb an outage. We will not commit to a response time we cannot staff.",
       },
       {
-        question: "Can you support software you did not build?",
-        answer:
-          "Yes, and most of what we support was built by somebody else. We will assess it, document what we find and be candid about what we would change. We do not take on anything we cannot responsibly maintain.",
+        question: "Can you support software you did not build?", answer: "Yes, and most of what we support was built by somebody else. We start by assessing the system honestly, documenting what we find, and being candid about what we would change and what is best left alone. We do not take on anything we cannot responsibly maintain, which usually means code we can read, a database we can query, and access to the deployment pipeline or the people who hold it. If the foundation is too weak to support safely, we will tell you early, because discovering that during an incident is much worse than finding it during a review.",
       },
       {
-        question: "Do you handle onboarding and offboarding?",
-        answer:
-          "Yes, and it is one of the most valuable things support covers. New starters get the accounts and access they need on day one, and leavers lose access immediately. That single process prevents more security incidents than most technical controls.",
+        question: "Do you handle onboarding and offboarding?", answer: "Yes, and it is one of the most valuable things support covers. New starters get the accounts and access they need on day one, with the right level of permission and nothing more. Leavers lose access immediately, including shared credentials and mobile tokens, and the record of who held what is kept for audit. That single process prevents more security incidents than most technical controls ever will. We can also run periodic access reviews for client environments, so access nobody needs any more quietly disappears instead of accumulating.",
       },
       {
-        question: "Is support charged by the hour?",
-        answer:
-          "Both models work. Hourly is straightforward for occasional needs. A monthly retainer reserves a defined amount of engineering and fixes the response targets, which suits teams running a live system. We will recommend whichever is more predictable for you.",
+        question: "Is support charged by the hour?", answer: "Both models work, and the right choice depends on how predictable your demand is. Hourly is straightforward for occasional needs such as a question, a small fix or a piece of advice. A monthly retainer reserves a defined amount of engineering time, fixes response targets and usually costs less overall for a team running a live system. A third option is a block of prepaid hours for a known piece of work. We will recommend whichever is more predictable for you rather than whichever earns us most, and we will tell you if the cheapest option is a fixed fee.",
       },
     ],
     delivery: [
@@ -1745,19 +1699,13 @@ export const services: Service[] = [
           "Technical improvements often show within four to six weeks, because they change how quickly and how well the site is read. Content and authority take longer — three to six months before organic enquiry volume moves in a meaningful way. Anyone promising page one in a month is telling you something that will not happen.",
       },
       {
-        question: "Do you write the content or do we?",
-        answer:
-          "Either. Many clients have writers and we brief, edit and structure their content. Others have nobody and we research, draft and edit with their subject experts. The important part is that somebody with real knowledge reviews it before it goes live.",
+        question: "Do you write the content or do we?", answer: "Either. Many clients have writers, and our job there is to brief them properly, structure the content so it works on the page, edit for clarity and consistency, and check it against the search intent we agreed. Others have nobody available, and there we research the subject, draft the pages and walk them through with the people who know the business best. The important part is the same in both cases: someone with real knowledge reviews the final copy before it goes live, because accuracy matters more than polish.",
       },
       {
-        question: "Will you guarantee first-page rankings?",
-        answer:
-          "No, and you should be cautious about anyone who does. Rankings depend on your competitors, your market and the search engine's own decisions, none of which we control. What we guarantee is the work: the technical fixes, the content, the internal linking and the reporting, done properly and consistently.",
+        question: "Will you guarantee first-page rankings?", answer: "No, and you should be cautious about anyone who does. Rankings depend on your competitors, your market and the search engine's own decisions, none of which we control, and no honest agency can promise a position. What we do guarantee is the work: the technical fixes, the content, the internal linking structure and the reporting, done properly and on a consistent schedule. We will also tell you when we think you should stop investing in a keyword and put the effort elsewhere, because chasing terms that cannot move for you wastes your budget.",
       },
       {
-        question: "What happens if we stop working together?",
-        answer:
-          "Everything stays with you. The content, the configuration and the documentation are yours, and we document the setup so another agency can pick it up without a difficult handover. Search is a long-term investment, and we would rather you could leave cleanly than feel trapped.",
+        question: "What happens if we stop working together?", answer: "Everything stays with you. The content, the configuration, the analytics, the accounts and the documentation are yours, and we document the setup so another agency can pick it up without a difficult handover. We will provide a full export in an open format and, if you want it, a handover call with the people taking over. Search is a long-term investment, and we would rather you could leave cleanly and come back if you want to than feel trapped by a dependency you cannot exit.",
       },
     ],
     delivery: [
@@ -1936,19 +1884,13 @@ export const services: Service[] = [
           "It depends entirely on the market and how quickly you want to learn. A meaningful test usually needs enough spend to generate a statistically useful result within a few weeks, which for most B2B markets means a few thousand dollars rather than hundreds. We will tell you the minimum we would spend to learn something useful, rather than selling you a large budget up front.",
       },
       {
-        question: "Do you require a long contract?",
-        answer:
-          "No. We run three-month cycles because that is long enough to learn something and short enough to change course. We would rather earn the next three months than lock you in.",
+        question: "Do you require a long contract?", answer: "No. We run three-month cycles because that is long enough to learn something properly and short enough to change course if the business moves. Within a cycle the scope, price and deliverables are fixed and written down, so nobody has to renegotiate the basics every month. We would rather earn the next three months than lock you into a long agreement. If a longer contract makes sense for your procurement or funding, we are happy to sign one, provided the terms still work for you if the priorities change.",
       },
       {
-        question: "Is media spend included in your fee?",
-        answer:
-          "No — you pay the media platforms directly, and we invoice our own work. That means you can see exactly what the platform charged and exactly what we charged, with no margin hidden in the middle.",
+        question: "Is media spend included in your fee?", answer: "No. You pay the media platforms directly and we invoice our own work. That means you can see exactly what the platform charged and exactly what we charged, with no margin hidden in the middle and no need to trust a blended number. It also means your accounts, your data and your relationship with the platforms stay with you, and you can move to another agency without transferring anything. We will help you set the accounts up correctly, define the campaign and reporting structure, and advise on budget allocation, but the spend is yours and it is itemised.",
       },
       {
-        question: "Can you work with our in-house marketing team?",
-        answer:
-          "Yes, and quite often we do. We can lead strategy and production, support an internal team, or fill a specific gap such as analytics or landing page development. We will define the split clearly at the start so it does not become ambiguous.",
+        question: "Can you work with our in-house marketing team?", answer: "Yes, and quite often we do. We can lead strategy and production end to end, support an internal team with specialist work such as analytics, landing pages or technical SEO, or fill a narrow gap where you need extra hands. What matters is defining the split clearly at the start: who owns which part, who signs off, where the budget sits and what gets measured. Written down in the first week, that division of responsibility holds up. Left implicit, it tends to generate duplicated work and an argument about ownership later.",
       },
     ],
     delivery: [

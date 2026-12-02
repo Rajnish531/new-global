@@ -77,7 +77,7 @@ export default async function ServicePage({
               name: "Global Infosoft",
               url: absoluteUrl("/"),
             },
-            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+            areaServed: { "@type": "AdministrativeArea", "name": "Worldwide (remote delivery)" },
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: `${service.name} capabilities`,

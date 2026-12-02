@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  Clock,
+  RefreshCw,
+} from "lucide-react";
 import {
   getCategoryName,
   getPost,
@@ -32,6 +39,20 @@ export async function generateMetadata({
     image: post.image,
     type: "article",
   });
+}
+
+/** Formats an ISO date as e.g. "18 November 2026". */
+function formatDate(value: string) {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(value));
+  } catch {
+    return value;
+  }
 }
 
 export default async function BlogPostPage({
@@ -136,8 +157,17 @@ export default async function BlogPostPage({
                 <span className="h-1 w-1 rounded-full bg-white/25" />
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarDays className="h-3.5 w-3.5" />
-                  <time dateTime={post.publishedAt}>{post.date}</time>
+                  <time dateTime={post.publishedAt}>Published {post.date}</time>
                 </span>
+                {post.updatedAt ? (
+                  <>
+                    <span className="h-1 w-1 rounded-full bg-white/25" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <time dateTime={post.updatedAt}>Updated {formatDate(post.updatedAt)}</time>
+                    </span>
+                  </>
+                ) : null}
                 <span className="h-1 w-1 rounded-full bg-white/25" />
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" />
@@ -179,9 +209,65 @@ export default async function BlogPostPage({
                         </p>
                       ))}
                     </div>
+                    {section.links?.length ? (
+                      <ul className="mt-5 space-y-2">
+                        {section.links.map((link) => (
+                          <li key={link.href}>
+                            {link.external ? (
+                              <a
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue underline underline-offset-4 transition-colors hover:text-brand-cyan"
+                              >
+                                {link.label}
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                                <span className="sr-only">(opens in a new tab)</span>
+                              </a>
+                            ) : (
+                              <Link
+                                href={link.href}
+                                className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue underline underline-offset-4 transition-colors hover:text-brand-cyan"
+                              >
+                                {link.label}
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </section>
                 </Reveal>
               ))}
+
+              {post.references?.length ? (
+                <Reveal>
+                  <section className="mb-12 rounded-2xl border border-brand-line bg-brand-cloud p-6">
+                    <h2 className="font-display text-[17px] font-extrabold text-ink">
+                      References and further reading
+                    </h2>
+                    <ul className="mt-4 space-y-2">
+                      {post.references.map((reference) => (
+                        <li key={reference.href}>
+                          <a
+                            href={reference.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-start gap-2 text-[14px] leading-relaxed text-brand-slate transition-colors hover:text-brand-blue"
+                          >
+                            <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-blue/70" />
+                            <span>
+                              {reference.label}
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </Reveal>
+              ) : null}
 
               <Reveal>
                 <div className="flex flex-wrap gap-2 border-t border-brand-line pt-8">

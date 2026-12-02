@@ -165,8 +165,10 @@ export async function POST(request: Request) {
   return NextResponse.json({
     ok: true,
     reference: ref,
-    message:
-      "Thank you — your enquiry has been saved. We reply to every project within one business day.",
+    emailDelivered: notification.delivered,
+    message: notification.delivered
+      ? "Thank you — your enquiry has been saved and emailed to our team. We reply to every project within one business day."
+      : "Thank you — your enquiry has been saved and our team has it in our project system. We reply to every project within one business day.",
   });
 }
 

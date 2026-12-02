@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/site/primitives";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -12,64 +12,66 @@ const sections = [
   {
     title: "1. Information we collect",
     body: [
-      "We collect only the information you choose to give us. When you submit a project enquiry, this typically includes your name, work email address, company, budget range, the nature of your enquiry and any detail you include in the message.",
-      "We may also record technical information about your visit, such as browser type, device type, referring pages and pages viewed. This is used in aggregate to understand how the website performs and where to improve it.",
-      "We do not collect special category personal data, and we do not sell or rent personal information to third parties.",
+      "We collect only the information you choose to give us. When you submit a project enquiry through our contact form, this includes your name, work email address, company name, country, phone number (if you provide it), the service you are interested in, any budget range and timeline you select, your preferred contact method, and the description you write. You may also attach a single document of up to 5 MB.",
+      "When you request a consultation, we collect your name, email address, company, country, the service you want to discuss, the slot you selected, the time zone of your browser, and any notes you add.",
+      "We do not use advertising trackers, third-party analytics profiles or cross-site behavioural advertising on this website. We do not collect special category personal data, and we do not sell or rent personal information to third parties.",
     ],
   },
   {
     title: "2. How we use your information",
     body: [
-      "Your information is used to respond to your enquiry, to prepare a proposal or scope of work, to manage a project you commission, and to maintain our client and supplier records.",
+      "Your information is used to respond to your enquiry, to prepare a proposal or scope of work, to arrange and hold a consultation, to manage a project you commission, and to maintain our client and supplier records.",
       "We may send you relevant information about our services or articles we have published. Every such communication includes a way to unsubscribe, and we do not share your details with unrelated third parties.",
     ],
   },
   {
     title: "3. Legal basis for processing",
     body: [
-      "Where we are acting as a supplier, we process personal data under a legitimate interest in responding to you and performing our contract with your organisation.",
-      "Where we are acting as a separate controller — for example, when you contact us in your own capacity rather than for an employer — we rely on your consent, which you may withdraw at any time.",
+      "Where we are acting as a supplier, we process personal data under a legitimate interest in responding to you and performing our contract with your organisation, and under the steps needed to take a contract at your request.",
+      "Where you contact us in your own capacity rather than for an employer, we rely on your consent for any optional marketing communication, which you may withdraw at any time. Responding to your enquiry and keeping the record of it does not depend on that consent.",
     ],
   },
   {
-    title: "4. Sharing and processors",
+    title: "4. Where your information is stored and who processes it",
     body: [
-      "We use a small number of trusted service providers to run our business, including hosting, email delivery, analytics and scheduling. They process data only on our instructions and are bound by contractual confidentiality and data protection terms.",
-      "We may disclose information where required by law, to protect our rights, or as part of a corporate transaction such as a merger or sale of assets.",
+      "Enquiries, consultation requests and any attachment you send are written to a PostgreSQL database hosted by Neon, a managed database provider. The database currently runs in the United States (AWS region us-east-1).",
+      "Notification emails are delivered through Resend, a transactional email provider. Your enquiry details are included in that email so our team can respond.",
+      "Both providers act as processors on our instructions and are bound by their own data protection terms. We are the only party with access to the enquiry records.",
     ],
   },
   {
     title: "5. International transfers",
     body: [
-      "We are headquartered in Jamshedpur, Jharkhand, India, and work with clients and providers across the USA, UK, Europe and the Middle East. Where personal data is transferred outside its country of origin, we rely on appropriate safeguards such as standard contractual clauses or an adequacy decision, and we limit transfers to what is necessary.",
-      "We comply with the Digital Personal Data Protection Act, 2023 and the rules made under it, and — where we handle data of individuals outside India — with the UK and EU GDPR and comparable regimes such as the UAE Federal Data Protection Law and the CCPA.",
+      "We are headquartered in Jamshedpur, Jharkhand, India. Because our enquiry database and email delivery are hosted outside India, the information you submit through the contact form is transferred to the United States when it is stored and when a notification email is sent.",
+      "Where we handle data of individuals outside India, we work to the principles of the UK and EU GDPR and comparable regimes such as the UAE Federal Data Protection Law and the CCPA, including limiting what we collect, restricting access to people who need it, and retaining it only as long as the purposes described here require.",
     ],
   },
   {
     title: "6. Retention",
     body: [
-      "Enquiry records are retained for as long as needed to manage the commercial relationship and to meet legal and accounting obligations. Unsuccessful enquiries are deleted after a reasonable period unless you ask us to keep them.",
+      "Enquiry and consultation records are retained for as long as we need them to manage the commercial relationship, to respond to any later question about a project, and to meet legal and accounting obligations. In practice we keep enquiry records for up to 24 months and consultation records for up to 12 months, unless the enquiry leads to a project, in which case the record is kept as part of the client file.",
+      "Uploaded attachments are stored alongside the enquiry and deleted with it. If you ask us to remove your record earlier, we will do so, except where we are required to keep it by law.",
     ],
   },
   {
     title: "7. Security",
     body: [
-      "We apply proportionate technical and organisational measures: encryption in transit, access control on systems holding personal data, restricted internal access on a need-to-know basis, regular backup and restore testing, and staff awareness training.",
-      "No system is perfectly secure. If a breach affects your personal data and creates a legally reportable risk, we will notify you and the relevant authority without undue delay.",
+      "We apply proportionate technical and organisational measures: encryption in transit, access control on systems holding personal data, restricted internal access on a need-to-know basis, regular backup and restore testing, and a rate limit on form submissions to reduce automated abuse.",
+      "Enquiry records are only visible to the small number of people who need them to answer you, through a password-protected internal dashboard. No system is perfectly secure. If a breach affects your personal data and creates a legally reportable risk, we will notify you and the relevant authority without undue delay.",
     ],
   },
   {
     title: "8. Your rights",
     body: [
-      "Depending on where you live, you may have the right to request access to your personal data, correction of inaccuracies, deletion, restriction or portability, and to object to certain processing or object to direct marketing.",
+      "Depending on where you live, you may have the right to request access to your personal data, correction of inaccuracies, deletion, restriction or portability, and to object to certain processing or to direct marketing.",
       "To exercise any of these rights, contact us using the details on our contact page. We will respond within the timeframe required by applicable law and may ask for information to verify your identity.",
     ],
   },
   {
-    title: "9. Cookies and analytics",
+    title: "9. Cookies and local storage",
     body: [
-      "This website uses a small number of cookies and similar technologies for essential operation, such as remembering a form submission, and for anonymous measurement of traffic and page performance.",
-      "Where non-essential analytics are used, they are configured to respect regional consent requirements and can be disabled through your browser settings.",
+      "This website does not use advertising cookies, tracking pixels or third-party analytics. A small amount of browser storage is used to remember form state while you are filling in the enquiry form, and it is cleared when the form is submitted or the page is reloaded.",
+      "One cookie is set if you sign in to the internal enquiry dashboard. It is a session cookie that contains a signed token, is not readable by scripts on this site, and expires when you sign out or after eight hours.",
     ],
   },
   {
@@ -81,7 +83,7 @@ const sections = [
   {
     title: "11. Changes to this policy",
     body: [
-      "We update this policy when our practices or legal obligations change. The current version is always published on this page.",
+      "We update this policy when our practices or legal obligations change. The current version is always published on this page, and the date below shows when it was last reviewed.",
     ],
   },
   {
@@ -95,6 +97,12 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Privacy Policy" },
+          ])}
+      />
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
@@ -107,12 +115,12 @@ export default function PrivacyPolicyPage() {
           <div className="mx-auto max-w-[820px]">
             <div className="rounded-2xl border border-brand-line bg-brand-cloud p-6">
               <p className="text-[13px] leading-relaxed text-brand-slate">
-                <span className="font-semibold text-ink">Note:</span> this
-                policy is provided as a template for Global Infosoft and should be
-                reviewed by your own legal adviser against the jurisdictions in
-                which your business operates, including India's Digital Personal
-                Data Protection Act, 2023, the UK and EU GDPR, the UAE Federal
-                Data Protection Law and the CCPA.
+                <span className="font-semibold text-ink">Last reviewed:</span>{" "}
+                2 December 2026. This policy describes what this website
+                actually does with the information you submit. It has not been
+                reviewed by an external legal adviser, and if you need a
+                compliance opinion for a regulated sector or a specific
+                jurisdiction, please have your own adviser check it.
               </p>
             </div>
 

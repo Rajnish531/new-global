@@ -6,7 +6,7 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
-import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, itemListLd, pageMetadata, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Blog",
@@ -21,13 +21,20 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd
-        data={itemListLd(
+        data={
+          [
+          itemListLd(
           posts.map((post) => ({
             name: post.title,
             url: `/blog/${post.slug}`,
           })),
           "Global Infosoft articles"
-        )}
+        ),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Blog" },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Blog"

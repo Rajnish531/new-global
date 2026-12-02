@@ -6,6 +6,7 @@ import {
   consultationSchema,
   fieldErrors,
 } from "@/lib/enquiry-schema";
+import { checkSlot, CONSULTATION_TIMEZONE_LABEL } from "@/lib/availability";
 import { sendConsultationNotification } from "@/lib/email";
 import { allowRequest, clientKey } from "@/lib/rate-limit";
 
@@ -13,6 +14,15 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MIN_FORM_SECONDS = 3;
+
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "23505"
+  );
+}
 
 function reference() {
   const stamp = Date.now().toString(36).toUpperCase().slice(-6);
@@ -79,6 +89,23 @@ export async function POST(request: Request) {
 
   const ref = reference();
 
+  // The slot must genuinely exist in the IST working calendar and must still be free.
+  const slot = await checkSlot(input.preferredDate, input.preferredTime);
+
+  if (!slot.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          slot.reason === "invalid"
+            ? "That time is not one of our consultation slots. Please pick another."
+            : "That slot has just been taken or is too close to the current time. Please choose another.",
+        errors: { preferredTime: "Please choose a different slot." },
+      },
+      { status: 409 },
+    );
+  }
+
   let consultationId: number;
 
   try {
@@ -90,9 +117,10 @@ export async function POST(request: Request) {
         company: input.company || null,
         country: input.country || null,
         service: input.service,
-        preferredDate: input.preferredDate,
-        preferredTime: input.preferredTime,
-        timezone: input.timezone || "UTC",
+        preferredDate: slot.slot.date,
+        preferredTime: slot.slot.time,
+        slotStart: new Date(slot.slot.start),
+        timezone: CONSULTATION_TIMEZONE_LABEL,
         notes: input.notes || null,
         status: "requested",
       })
@@ -100,6 +128,20 @@ export async function POST(request: Request) {
 
     consultationId = inserted.id;
   } catch (error) {
+    // The unique index on slot_start catches a double booking that slipped past
+    // the availability check (two people submitting the same slot at once).
+    if (isUniqueViolation(error)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "That slot was taken a moment ago. Please choose another available time.",
+          errors: { preferredTime: "Please choose a different slot." },
+        },
+        { status: 409 },
+      );
+    }
+
     console.error("[consultation] database write failed", error);
     return NextResponse.json(
       {
@@ -118,9 +160,9 @@ export async function POST(request: Request) {
     company: input.company,
     country: input.country,
     service: input.service,
-    preferredDate: input.preferredDate,
-    preferredTime: input.preferredTime,
-    timezone: input.timezone,
+    preferredDate: slot.slot.date,
+    preferredTime: slot.slot.istLabel,
+    timezone: CONSULTATION_TIMEZONE_LABEL,
     notes: input.notes,
   });
 

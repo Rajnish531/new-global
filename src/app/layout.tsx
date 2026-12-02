@@ -35,7 +35,6 @@ function organizationLd() {
         image: absoluteUrl(site.logo),
         email: site.email,
         telephone: site.phone,
-        foundingDate: site.founded,
         description: site.description,
         address: {
           "@type": "PostalAddress",
@@ -45,14 +44,14 @@ function organizationLd() {
           postalCode: site.postalCode,
           addressCountry: site.countryCode,
         },
-        areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+        areaServed: { "@type": "AdministrativeArea", "name": "Worldwide (remote delivery)" },
         contactPoint: [
           {
             "@type": "ContactPoint",
             telephone: site.phone,
             email: site.email,
             contactType: "sales",
-            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+            areaServed: { "@type": "AdministrativeArea", "name": "Worldwide (remote delivery)" },
             availableLanguage: ["English"],
           },
         ],
@@ -95,7 +94,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: absoluteUrl("/"),
     siteName: site.name,
-    title: "Global Infosoft | Software That Works the Way Your Business Does",
+    title: "Global Infosoft | Software That Fits the Way Your Business Works",
     description:
       "Websites, custom software and business management systems for ambitious companies worldwide.",
     images: [
@@ -103,13 +102,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Global Infosoft — Software That Works the Way Your Business Does",
+        alt: "Global Infosoft — Software That Fits the Way Your Business Works",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Infosoft | Software That Works the Way Your Business Does",
+    title: "Global Infosoft | Software That Fits the Way Your Business Works",
     description:
       "Websites, custom software and business management systems for ambitious companies worldwide.",
     images: ["/opengraph-image"],

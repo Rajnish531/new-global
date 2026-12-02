@@ -6,7 +6,7 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SectionHeading } from "@/components/site/primitives";
 import { faqs } from "@/data/company";
 import { site } from "@/data/site";
-import { JsonLd, absoluteUrl, faqLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact Us",
@@ -55,7 +55,15 @@ export default function ContactPage() {
 
   return (
     <>
-      <JsonLd data={faqLd(faqs)} />
+      <JsonLd
+        data={[
+          faqLd(faqs),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Contact Us" },
+          ]),
+        ]}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -74,7 +82,7 @@ export default function ContactPage() {
             postalCode: site.postalCode,
             addressCountry: site.countryCode,
           },
-          areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+          areaServed: { "@type": "AdministrativeArea", "name": "Worldwide (remote delivery)" },
           openingHours: "Mo-Sa 09:30-18:30",
         }}
       />
@@ -104,8 +112,8 @@ export default function ContactPage() {
                 Tell us what you are trying to build
               </h1>
               <p className="gi-text-pretty mt-6 text-[16px] leading-relaxed text-white/60">
-                Every enquiry is read by a senior engineer rather than a sales
-                queue. We reply within one business day, and the first
+                Every enquiry is read by an engineer rather than passed to a
+                sales queue. We reply within one business day, and the first
                 conversation is a working session rather than a pitch.
               </p>
             </Reveal>
@@ -168,11 +176,12 @@ export default function ContactPage() {
                 </span>
                 <p className="text-[13px] leading-relaxed text-white/55">
                   <span className="font-semibold text-white/85">
-                    Working across five regions.
+                    Working with clients across time zones.
                   </span>{" "}
-                  Headquartered in Jamshedpur, India, and supporting clients in
-                  the USA, UK, Europe and the Middle East with deliberate overlap
-                  hours so communication stays precise.
+                  Based in Jamshedpur, India, and working remotely with client
+                  teams in other countries. We agree working hours with you and
+                  keep the rest of the communication in writing, so nobody has
+                  to guess what was agreed.
                 </p>
               </div>
             </Reveal>
@@ -184,7 +193,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-brand-cloud py-20 lg:py-24">
+      <section id="consultation" className="scroll-mt-24 bg-brand-cloud py-20 lg:py-24">
         <div className="gi-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
             <SectionHeading
@@ -195,7 +204,7 @@ export default function ContactPage() {
             />
             <ul className="mt-8 space-y-3">
               {[
-                "A senior engineer joins the call, not a salesperson.",
+                "An engineer joins the call, not a salesperson.",
                 "We use the time to understand the problem, not to pitch a service.",
                 "You leave with a clear view of what is realistic and what it takes.",
               ].map((point) => (

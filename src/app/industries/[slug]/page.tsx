@@ -76,7 +76,7 @@ export default async function IndustryPage({
               name: "Global Infosoft",
               url: absoluteUrl("/"),
             },
-            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+            areaServed: { "@type": "AdministrativeArea", "name": "Worldwide (remote delivery)" },
           },
           faqLd(industry.faqs),
         ]}

@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
             maxWidth: 940,
           }}
         >
-            Software That Works the Way Your Business Does.
+            Software That Fits the Way Your Business Works.
           </div>
           <div
             style={{

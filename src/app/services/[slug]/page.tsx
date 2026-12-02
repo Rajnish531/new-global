@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, CircleCheck } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { getService, services } from "@/data/services";
+import { getProject } from "@/data/projects";
 import { Reveal } from "@/components/site/Reveal";
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import {
   CTABand,
   GhostLink,
@@ -13,7 +15,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
-import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -46,6 +48,11 @@ export default async function ServicePage({
 
   const accent = accentStyles[service.accent];
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const relatedProjects = ["website-development", "custom-software-development", "erp-development", "crm-development", "mobile-app-development", "ecommerce-development"]
+    .map((projectSlug) => getProject(projectSlug))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project))
+    .filter((project) => project.stack.some((tech) => service.technologies.includes(tech)))
+    .slice(0, 3);
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
@@ -70,7 +77,7 @@ export default async function ServicePage({
               name: "Global Infosoft",
               url: absoluteUrl("/"),
             },
-            areaServed: ["US", "GB", "Europe", "Middle East"],
+            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: `${service.name} capabilities`,
@@ -84,6 +91,7 @@ export default async function ServicePage({
               })),
             },
           },
+          faqLd(service.faqs),
         ]}
       />
       <PageHero
@@ -118,20 +126,29 @@ export default async function ServicePage({
               <SectionHeading
                 tone="light"
                 eyebrow="The context"
-                title={service.needsTitle}
+                title={service.problemsTitle}
                 description="Before we talk about features, it helps to name the situation precisely. These are the patterns we hear most often."
               />
             </Reveal>
             <div className="mt-10 space-y-4">
-              {service.needs.map((need, i) => (
-                <Reveal key={need} delay={i * 0.05}>
-                  <div className="flex gap-4 rounded-2xl border border-brand-line bg-brand-cloud/60 p-5">
-                    <span
-                      className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${accent.bg} text-white`}
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <p className="text-[14.5px] leading-relaxed text-ink/85">{need}</p>
+              {service.problems.map((problem, i) => (
+                <Reveal key={problem.title} delay={i * 0.05}>
+                  <div className="rounded-2xl border border-brand-line bg-brand-cloud/60 p-5">
+                    <div className="flex gap-4">
+                      <span
+                        className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${accent.bg} text-white`}
+                      >
+                        <CircleCheck className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="font-display text-[14.5px] font-bold leading-snug text-ink">
+                          {problem.title}
+                        </p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-brand-slate">
+                          {problem.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </Reveal>
               ))}
@@ -142,7 +159,7 @@ export default async function ServicePage({
             <div className="sticky top-28 overflow-hidden rounded-[20px]">
               <Image
                 src={service.image}
-                alt={service.name}
+                alt={service.imageAlt}
                 width={1200}
                 height={800}
                 className="h-[260px] w-full object-cover sm:h-[320px]"
@@ -203,6 +220,85 @@ export default async function ServicePage({
       </section>
 
       <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div>
+              <SectionHeading
+                tone="light"
+                eyebrow="Method"
+                title={service.approachTitle}
+              />
+              <div className="mt-9 space-y-4">
+                {service.approach.map((step, i) => (
+                  <div
+                    key={step.title}
+                    className="rounded-2xl border border-brand-line bg-white p-6"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        className={`font-display text-[12px] font-extrabold tracking-[0.14em] ${accent.text}`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-[16px] font-bold text-ink">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-brand-slate">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div>
+              <SectionHeading
+                tone="light"
+                eyebrow="Stack"
+                title={service.technologiesTitle}
+              />
+              <div className="mt-9 flex flex-wrap gap-2">
+                {service.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-lg border border-brand-line bg-white px-3 py-2 text-[12.5px] font-medium text-ink/75"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-12">
+                <SectionHeading
+                  tone="light"
+                  eyebrow="Where it applies"
+                  title={service.applicationsTitle}
+                />
+                <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                  {service.applications.map((application) => (
+                    <div
+                      key={application.title}
+                      className="rounded-2xl border border-brand-line bg-white p-5"
+                    >
+                      <p className="font-display text-[14.5px] font-bold leading-snug text-ink">
+                        {application.title}
+                      </p>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-brand-slate">
+                        {application.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 lg:py-24">
         <div className="gi-container">
           <Reveal>
             <SectionHeading
@@ -226,6 +322,58 @@ export default async function ServicePage({
               </Reveal>
             ))}
           </div>
+
+          {relatedProjects.length ? (
+            <div className="mt-14">
+              <Reveal>
+                <SectionHeading
+                  tone="light"
+                  eyebrow="Related showcases"
+                  title="See how the work looks in practice"
+                />
+              </Reveal>
+              <div className="mt-8 grid gap-5 md:grid-cols-3">
+                {relatedProjects.map((project, i) => (
+                  <Reveal key={project.slug} delay={i * 0.06}>
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="group flex h-full flex-col rounded-2xl border border-brand-line p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-[0_24px_50px_-36px_rgba(8,11,16,0.45)]"
+                    >
+                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
+                        {project.kindLabel}
+                      </span>
+                      <h3 className="mt-2.5 font-display text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-brand-blue">
+                        {project.name}
+                      </h3>
+                      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-brand-slate">
+                        {project.summary}
+                      </p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink/60 transition-colors group-hover:text-brand-blue">
+                        Open showcase
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="Common questions"
+              title="Frequently asked questions"
+              description={`What clients ask most often about ${service.name.toLowerCase()}.`}
+            />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <FaqAccordion items={service.faqs} tone="light" />
+          </Reveal>
         </div>
       </section>
 

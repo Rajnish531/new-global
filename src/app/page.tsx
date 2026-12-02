@@ -1,14 +1,13 @@
 import { Hero } from "@/components/home/Hero";
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeServices } from "@/components/home/HomeServices";
-import { HomeSoftware } from "@/components/home/HomeSoftware";
-import { HomeErpCrm } from "@/components/home/HomeErpCrm";
-import { HomeWeb } from "@/components/home/HomeWeb";
+import { HomeSolutions } from "@/components/home/HomeSolutions";
 import { HomeIndustries } from "@/components/home/HomeIndustries";
 import { HomePortfolio } from "@/components/home/HomePortfolio";
 import { HomeTech } from "@/components/home/HomeTech";
 import { HomeWhy } from "@/components/home/HomeWhy";
 import { HomeProcess } from "@/components/home/HomeProcess";
+import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeContact } from "@/components/home/HomeContact";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { Reveal } from "@/components/site/Reveal";
@@ -30,14 +29,13 @@ export default function HomePage() {
       <Hero />
       <HomeAbout />
       <HomeServices />
-      <HomeSoftware />
-      <HomeErpCrm />
-      <HomeWeb />
+      <HomeSolutions />
       <HomeIndustries />
       <HomePortfolio />
       <HomeTech />
       <HomeWhy />
       <HomeProcess />
+      <HomeTestimonials />
       <section className="relative overflow-hidden bg-white py-20 lg:py-28">
         <div className="gi-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>

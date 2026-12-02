@@ -54,14 +54,14 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 72,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              color: "#ffffff",
-              maxWidth: 940,
-            }}
-          >
-            Technology That Moves Your Business Forward.
+            fontSize: 64,
+            fontWeight: 800,
+            lineHeight: 1.08,
+            color: "#ffffff",
+            maxWidth: 940,
+          }}
+        >
+            Software That Works the Way Your Business Does.
           </div>
           <div
             style={{

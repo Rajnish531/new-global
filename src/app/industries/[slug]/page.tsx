@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, CircleCheck, Layers } from "lucide-react";
+import { ArrowRight, CircleCheck, Layers } from "lucide-react";
 import { getIndustry, industries } from "@/data/industries";
+import { getProject } from "@/data/projects";
+import { getService } from "@/data/services";
 import { Reveal } from "@/components/site/Reveal";
+import { FaqAccordion } from "@/components/site/FaqAccordion";
 import {
   CTABand,
   GhostLink,
@@ -12,7 +16,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
-import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
@@ -27,7 +31,7 @@ export async function generateMetadata({
   const industry = getIndustry(slug);
   if (!industry) return {};
   return pageMetadata({
-    title: industry.name,
+    title: `${industry.name} Software Solutions`,
     description: industry.intro,
     path: `/industries/${industry.slug}`,
     image: industry.image,
@@ -44,6 +48,10 @@ export default async function IndustryPage({
   if (!industry) notFound();
 
   const accent = accentStyles[industry.accent];
+  const relatedProject = getProject(industry.caseSlug);
+  const relatedServices = industry.relatedServices
+    .map((serviceSlug) => getService(serviceSlug))
+    .filter((service): service is NonNullable<typeof service> => Boolean(service));
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Industries", href: "/industries" },
@@ -58,7 +66,7 @@ export default async function IndustryPage({
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: `${industry.name} technology`,
+            name: `${industry.name} software solutions`,
             serviceType: industry.name,
             description: industry.intro,
             url: absoluteUrl(`/industries/${industry.slug}`),
@@ -68,8 +76,9 @@ export default async function IndustryPage({
               name: "Global Infosoft",
               url: absoluteUrl("/"),
             },
-            areaServed: ["US", "GB", "Europe", "Middle East"],
+            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
           },
+          faqLd(industry.faqs),
         ]}
       />
       <PageHero
@@ -86,27 +95,35 @@ export default async function IndustryPage({
       </PageHero>
 
       <section className="bg-white py-20 lg:py-24">
-        <div className="gi-container grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="gi-container grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
             <Reveal>
               <SectionHeading
                 tone="light"
                 eyebrow="The pressures"
                 title={industry.challengesTitle}
+                description="These are the patterns we hear from teams working in this sector. If one of them sounds familiar, we have probably solved it before."
               />
             </Reveal>
-            <div className="mt-9 space-y-4">
+            <div className="mt-10 space-y-4">
               {industry.challenges.map((challenge, i) => (
-                <Reveal key={challenge} delay={i * 0.05}>
-                  <div className="flex gap-4 rounded-2xl border border-brand-line bg-brand-cloud/60 p-5">
-                    <span
-                      className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${accent.bg} text-white`}
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <p className="text-[14.5px] leading-relaxed text-ink/85">
-                      {challenge}
-                    </p>
+                <Reveal key={challenge.title} delay={i * 0.05}>
+                  <div className="rounded-2xl border border-brand-line bg-brand-cloud/60 p-5">
+                    <div className="flex gap-4">
+                      <span
+                        className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${accent.bg} text-white`}
+                      >
+                        <CircleCheck className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="font-display text-[14.5px] font-bold leading-snug text-ink">
+                          {challenge.title}
+                        </p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-brand-slate">
+                          {challenge.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </Reveal>
               ))}
@@ -117,7 +134,7 @@ export default async function IndustryPage({
             <div className="overflow-hidden rounded-[22px]">
               <Image
                 src={industry.image}
-                alt={`${industry.name} operations`}
+                alt={industry.imageAlt}
                 width={1400}
                 height={933}
                 className="h-[320px] w-full object-cover sm:h-[420px]"
@@ -175,47 +192,153 @@ export default async function IndustryPage({
       </section>
 
       <section className="bg-brand-cloud py-20 lg:py-24">
-        <div className="gi-container">
+        <div className="gi-container grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="flex flex-col gap-8 rounded-[22px] border border-brand-line bg-white p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
-              <div className="max-w-2xl">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
-                  <Layers className="h-5 w-5" />
-                </span>
-                <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
-                  Related concept
-                </p>
-                <h2 className="mt-2 font-display text-[24px] font-extrabold text-ink sm:text-[28px]">
-                  {industry.caseTitle}
-                </h2>
-                <p className="gi-text-pretty mt-3 text-[14.5px] leading-relaxed text-brand-slate">
-                  {industry.caseNote}
-                </p>
-              </div>
-              <div className="shrink-0">
-                <PrimaryLink href="/portfolio">View portfolio</PrimaryLink>
+            <div>
+              <SectionHeading
+                tone="light"
+                eyebrow="How we work"
+                title={industry.approachTitle}
+              />
+              <div className="mt-9 space-y-4">
+                {industry.approach.map((step, i) => (
+                  <div
+                    key={step.title}
+                    className="rounded-2xl border border-brand-line bg-white p-6"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        className={`font-display text-[12px] font-extrabold tracking-[0.14em] ${accent.text}`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-[16px] font-bold text-ink">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-brand-slate">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>
 
-          <Reveal>
-            <div className="mt-10 rounded-[22px] border border-dashed border-brand-blue/35 bg-brand-blue/[0.04] p-8">
-              <h3 className="font-display text-[16.5px] font-bold text-ink">
-                A note on what you will see
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {[
-                  "Every portfolio entry on this site is an illustrative concept, not a client case study.",
-                  "Sample data is used throughout so no real customer, booking or performance figure is implied.",
-                  "References to specific outcomes describe what the approach is designed to achieve, not measured results.",
-                ].map((note) => (
-                  <li key={note} className="flex gap-3 text-[13.5px] leading-relaxed text-brand-slate">
-                    <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
-                    {note}
-                  </li>
+          <Reveal delay={0.1}>
+            <div>
+              <SectionHeading
+                tone="light"
+                eyebrow="Technology"
+                title={industry.technologiesTitle}
+              />
+              <div className="mt-9 flex flex-wrap gap-2">
+                {industry.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-lg border border-brand-line bg-white px-3 py-2 text-[12.5px] font-medium text-ink/75"
+                  >
+                    {technology}
+                  </span>
                 ))}
-              </ul>
+              </div>
+
+              <div className="mt-12">
+                <SectionHeading
+                  tone="light"
+                  eyebrow="Services in this sector"
+                  title="Where we usually start"
+                />
+                <div className="mt-7 space-y-3">
+                  {relatedServices.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      className="group flex items-center justify-between gap-4 rounded-2xl border border-brand-line bg-white p-5 transition-all duration-300 hover:border-brand-blue/30 hover:shadow-[0_18px_44px_-32px_rgba(8,11,16,0.45)]"
+                    >
+                      <span>
+                        <span className="block font-display text-[15px] font-bold text-ink transition-colors group-hover:text-brand-blue">
+                          {service.name}
+                        </span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-brand-slate">
+                          {service.short}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-brand-slate transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-blue" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {relatedProject ? (
+        <section className="bg-white py-20 lg:py-24">
+          <div className="gi-container">
+            <Reveal>
+              <div className="flex flex-col gap-8 rounded-[22px] border border-brand-line bg-brand-cloud p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+                <div className="max-w-2xl">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
+                    <Layers className="h-5 w-5" />
+                  </span>
+                  <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
+                    {relatedProject.kindLabel}
+                  </p>
+                  <h2 className="mt-2 font-display text-[24px] font-extrabold text-ink sm:text-[28px]">
+                    {relatedProject.name}
+                  </h2>
+                  <p className="gi-text-pretty mt-3 text-[14.5px] leading-relaxed text-brand-slate">
+                    {industry.caseNote}
+                  </p>
+                </div>
+                <div className="shrink-0">
+                  <PrimaryLink href={`/portfolio/${relatedProject.slug}`}>
+                    Open the showcase
+                  </PrimaryLink>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal>
+              <div className="mt-10 rounded-2xl border border-dashed border-brand-blue/35 bg-brand-blue/[0.04] p-8">
+                <h3 className="font-display text-[16.5px] font-bold text-ink">
+                  A note on what you will see
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {[
+                    "Portfolio entries are labelled individually as client work, our own internal products, or concept demonstrations.",
+                    "Sample data is used throughout so no real customer, booking or performance figure is implied.",
+                    "Descriptions of outcomes describe what the approach is designed to achieve, not measured results.",
+                  ].map((note) => (
+                    <li
+                      key={note}
+                      className="flex gap-3 text-[13.5px] leading-relaxed text-brand-slate"
+                    >
+                      <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="Sector questions"
+              title="Frequently asked questions"
+              description={`What teams in this sector usually ask us before starting.`}
+            />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <FaqAccordion items={industry.faqs} tone="light" />
           </Reveal>
         </div>
       </section>

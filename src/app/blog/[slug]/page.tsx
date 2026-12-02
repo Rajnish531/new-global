@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getPost, posts } from "@/data/posts";
+import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
+import {
+  getCategoryName,
+  getPost,
+  getRelatedPosts,
+  posts,
+} from "@/data/posts";
 import { Reveal } from "@/components/site/Reveal";
 import { CTABand } from "@/components/site/primitives";
 import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
@@ -40,10 +45,15 @@ export default async function BlogPostPage({
 
   const index = posts.findIndex((p) => p.slug === post.slug);
   const next = posts[(index + 1) % posts.length];
+  const related = getRelatedPosts(post.slug, 3);
+  const categoryName = getCategoryName(post.category);
+  const canonical = absoluteUrl(`/blog/${post.slug}`);
+  const shareUrl = encodeURIComponent(canonical);
+  const shareTitle = encodeURIComponent(post.title);
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Blog", href: "/blog" },
-    { label: post.title },
+    { label: categoryName },
   ];
 
   return (
@@ -58,21 +68,32 @@ export default async function BlogPostPage({
               headline: post.title,
               description: post.excerpt,
               image: post.image,
-              url: absoluteUrl(`/blog/${post.slug}`),
+              url: canonical,
               datePublished: post.publishedAt,
-              articleSection: post.category,
+              dateModified: post.updatedAt ?? post.publishedAt,
+              articleSection: categoryName,
+              wordCount: post.body.reduce(
+                (total, section) =>
+                  total +
+                  section.paragraphs.join(" ").split(/\s+/).length,
+                0,
+              ),
               author: {
                 "@type": "Organization",
-                name: post.author,
+                name: post.author.name,
                 url: absoluteUrl("/about"),
               },
               publisher: {
                 "@type": "Organization",
                 name: "Global Infosoft",
                 url: absoluteUrl("/"),
+                logo: {
+                  "@type": "ImageObject",
+                  url: absoluteUrl("/brand/global-infosoft-logo.jpg"),
+                },
               },
-              mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-              keywords: post.category,
+              mainEntityOfPage: canonical,
+              keywords: post.tags.join(", "),
             },
           ]}
         />
@@ -97,12 +118,12 @@ export default async function BlogPostPage({
                 Blog
               </Link>
               <span className="text-white/20">/</span>
-              <span className="text-white/70">{post.category}</span>
+              <span className="text-white/70">{categoryName}</span>
             </nav>
 
             <div className="max-w-3xl">
               <span className="rounded-full bg-brand-blue/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-cyan">
-                {post.category}
+                {categoryName}
               </span>
               <h1 className="gi-text-balance mt-6 font-display text-[30px] font-extrabold leading-[1.1] text-white sm:text-[40px] lg:text-[46px]">
                 {post.title}
@@ -111,11 +132,17 @@ export default async function BlogPostPage({
                 {post.excerpt}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-[12.5px] text-white/45">
-                <span>{post.author}</span>
+                <span className="text-white/80">{post.author.name}</span>
                 <span className="h-1 w-1 rounded-full bg-white/25" />
-                <span>{post.date}</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays className="h-3.5 w-3.5" />
+                  <time dateTime={post.publishedAt}>{post.date}</time>
+                </span>
                 <span className="h-1 w-1 rounded-full bg-white/25" />
-                <span>{post.readingTime}</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5" />
+                  {post.readingTime}
+                </span>
               </div>
             </div>
           </div>
@@ -127,7 +154,7 @@ export default async function BlogPostPage({
               <div className="overflow-hidden rounded-[22px]">
                 <Image
                   src={post.image}
-                  alt={post.title}
+                  alt={post.imageAlt}
                   width={1600}
                   height={900}
                   className="h-[280px] w-full object-cover sm:h-[420px]"
@@ -157,18 +184,38 @@ export default async function BlogPostPage({
               ))}
 
               <Reveal>
-                <div className="rounded-2xl border border-brand-line bg-brand-cloud p-7">
+                <div className="flex flex-wrap gap-2 border-t border-brand-line pt-8">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-lg border border-brand-line bg-brand-cloud px-3 py-1.5 text-[12.5px] font-medium text-brand-slate"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
+
+              <Reveal>
+                <div className="mt-8 rounded-2xl border border-brand-line bg-brand-cloud p-7">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
                     Written by
                   </p>
-                  <p className="mt-2 font-display text-[16px] font-bold text-ink">
-                    {post.author}
-                  </p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-brand-slate">
-                    Global Infosoft is a software development and IT solutions
-                    company building websites, custom software and business
-                    management systems for organisations across the USA, UK,
-                    Europe and the Middle East.
+                  <div className="mt-3 flex items-start gap-4">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink font-display text-[15px] font-bold text-brand-cyan">
+                      {post.author.initials}
+                    </span>
+                    <div>
+                      <p className="font-display text-[16px] font-bold text-ink">
+                        {post.author.name}
+                      </p>
+                      <p className="mt-0.5 text-[12.5px] font-medium uppercase tracking-[0.12em] text-brand-slate">
+                        {post.author.role}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-[13.5px] leading-relaxed text-brand-slate">
+                    {post.author.bio}
                   </p>
                   <Link
                     href="/contact"
@@ -179,12 +226,98 @@ export default async function BlogPostPage({
                   </Link>
                 </div>
               </Reveal>
+
+              <Reveal>
+                <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-brand-line p-7 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-[13.5px] font-semibold text-ink">
+                    Share this article
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-brand-line bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:border-brand-blue/40 hover:text-brand-blue"
+                    >
+                      LinkedIn
+                    </a>
+                    <a
+                      href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-brand-line bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:border-brand-blue/40 hover:text-brand-blue"
+                    >
+                      X
+                    </a>
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-brand-line bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:border-brand-blue/40 hover:text-brand-blue"
+                    >
+                      Facebook
+                    </a>
+                    <a
+                      href={`https://wa.me/?text=${shareTitle}%20${shareUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-brand-line bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:border-brand-blue/40 hover:text-brand-blue"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
       </article>
 
-      <section className="bg-brand-cloud py-14">
+      {related.length ? (
+        <section className="bg-brand-cloud py-16 lg:py-20">
+          <div className="gi-container">
+            <h2 className="font-display text-[22px] font-extrabold text-ink sm:text-[26px]">
+              Related reading
+            </h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/blog/${item.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-brand-line bg-white transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_28px_56px_-40px_rgba(8,11,16,0.45)]"
+                >
+                  <div className="relative overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.imageAlt}
+                      width={1200}
+                      height={800}
+                      className="h-[180px] w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.06]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue">
+                      {getCategoryName(item.category)}
+                    </span>
+                    <h3 className="mt-2.5 font-display text-[16.5px] font-bold leading-snug text-ink transition-colors group-hover:text-brand-blue">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-[13px] leading-relaxed text-brand-slate">
+                      {item.excerpt}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink/60 transition-colors group-hover:text-brand-blue">
+                      Read article
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-white py-16">
         <div className="gi-container flex flex-col items-center justify-between gap-5 sm:flex-row">
           <Link
             href="/blog"

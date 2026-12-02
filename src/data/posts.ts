@@ -1,29 +1,91 @@
+export type Author = {
+  name: string;
+  role: string;
+  bio: string;
+  initials: string;
+};
+
 export type Post = {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
+  tags: string[];
   date: string;
   publishedAt: string;
+  updatedAt?: string;
   readingTime: string;
   image: string;
-  author: string;
+  imageAlt: string;
+  featured: boolean;
+  author: Author;
   body: { heading: string; paragraphs: string[] }[];
 };
+
+export const authors: Record<string, Author> = {
+  engineering: {
+    name: "Global Infosoft Engineering",
+    role: "Engineering team",
+    bio: "The engineers who build and maintain our platforms. They write about the technical decisions behind the work, including the ones that did not go to plan.",
+    initials: "GI",
+  },
+  delivery: {
+    name: "Global Infosoft Delivery",
+    role: "Delivery and client partnership",
+    bio: "The team responsible for discovery, scope and handover. They write about how projects succeed or stall, mostly from the discovery conversations nobody else sees.",
+    initials: "GD",
+  },
+  growth: {
+    name: "Global Infosoft Growth",
+    role: "Search and marketing",
+    bio: "Our search and marketing team. They focus on what actually brings enquiries rather than what reports well in a dashboard.",
+    initials: "GG",
+  },
+};
+
+export const categories = [
+  {
+    slug: "engineering",
+    name: "Engineering",
+    description:
+      "How we build things — architecture, performance, integration and the trade-offs behind those decisions.",
+  },
+  {
+    slug: "strategy",
+    name: "Strategy",
+    description:
+      "Practical guidance on deciding what to build, whether to build it, and how to work with a delivery partner.",
+  },
+  {
+    slug: "erp",
+    name: "ERP and Operations",
+    description:
+      "Notes on business systems, ERP programmes and the operational detail that decides whether they work.",
+  },
+  {
+    slug: "growth",
+    name: "Growth",
+    description:
+      "Search, content and marketing topics written for teams that want enquiries rather than impressions.",
+  },
+];
 
 export const posts: Post[] = [
   {
     slug: "custom-software-vs-off-the-shelf",
-    title: "Custom software or off-the-shelf? A decision framework that survives the sales pitch",
+    title: "Custom software or off-the-shelf: a decision framework that survives the sales pitch",
     excerpt:
       "Commercial platforms are genuinely good at most things. The question is whether they are good at the specific thing that is costing you money every day.",
-    category: "Strategy",
+    category: "strategy",
+    tags: ["Custom development", "Business case", "Planning"],
     date: "March 2025",
     publishedAt: "2025-03-18",
     readingTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Engineering",
+    imageAlt: "A small team working together around a table in a bright office",
+    featured: true,
+    author: authors.delivery,
     body: [
       {
         heading: "The honest starting point",
@@ -35,14 +97,14 @@ export const posts: Post[] = [
       {
         heading: "When a custom build genuinely wins",
         paragraphs: [
-          "We see a clear case for custom work when at least three of these are true. The process itself is a competitive advantage and copying a competitor's workflow would neutralise it. Manual workarounds touch revenue-critical activity every single day. The data model in the package fights the way the business actually operates. Several teams maintain parallel spreadsheets and exports to compensate. Or there is a regulatory or contractual requirement the package cannot satisfy without brittle customisation.",
+          "We see a clear case for custom work when at least three of these are true. The process itself is a competitive advantage, and copying a competitor's workflow would neutralise it. Manual workarounds touch revenue-critical activity every single day. The data model in the package fights the way the business actually operates. Several teams maintain parallel spreadsheets and exports to compensate. Or there is a regulatory or contractual requirement the package cannot satisfy without brittle customisation.",
           "In those cases, the cost of the workaround is not the software licence. It is the hours, the errors and the delay that accumulate quietly across a year.",
         ],
       },
       {
         heading: "A framework for the decision",
         paragraphs: [
-          "First, price the workaround. Count the hours lost to manual reconciliation, double entry and reports nobody trusts. Compare that number to the realistic annual cost of the software plus the team that maintains it — including the portion of a person's time spent keeping the package running.",
+          "First, price the workaround. Count the hours lost to manual reconciliation, double entry and reports nobody trusts. Compare that number to the realistic annual cost of the software plus the time spent keeping the package running.",
           "Second, test the assumption. A structured pilot with real data will tell you more in four weeks than a feature list ever will. Third, consider the exit. If you build, you own it. That is a genuine burden, and it should be weighed honestly rather than framed as a benefit.",
         ],
       },
@@ -60,13 +122,16 @@ export const posts: Post[] = [
     title: "Six ERP implementation lessons we would tell a client on day one",
     excerpt:
       "Most ERP programmes do not fail technically. They fail in the discovery phase, quietly, in ways that are entirely avoidable.",
-    category: "ERP",
+    category: "erp",
+    tags: ["ERP", "Discovery", "Change management"],
     date: "February 2025",
     publishedAt: "2025-02-20",
     readingTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Delivery",
+    imageAlt: "Performance charts and business metrics on a dashboard screen",
+    featured: true,
+    author: authors.delivery,
     body: [
       {
         heading: "Lesson one: document the process before the software",
@@ -112,13 +177,16 @@ export const posts: Post[] = [
     title: "The web performance checklist we run before every launch",
     excerpt:
       "Performance work is cheapest before launch and most expensive afterwards. Here is the list we actually work through, in order.",
-    category: "Engineering",
+    category: "engineering",
+    tags: ["Performance", "Core Web Vitals", "Front-end"],
     date: "January 2025",
     publishedAt: "2025-01-22",
     readingTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Engineering",
+    imageAlt: "Analytics and reporting charts open on a laptop screen",
+    featured: false,
+    author: authors.engineering,
     body: [
       {
         heading: "Start with the real user, not the laptop",
@@ -157,13 +225,16 @@ export const posts: Post[] = [
     title: "SEO for service companies: structure before content",
     excerpt:
       "Publishing more articles rarely fixes a site that cannot be crawled properly or does not answer the questions buyers actually type.",
-    category: "Growth",
+    category: "growth",
+    tags: ["SEO", "Content", "Technical SEO"],
     date: "December 2024",
     publishedAt: "2024-12-12",
     readingTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1553484771-371a605b060b9?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Growth",
+    imageAlt: "Person reviewing search results and analytics on a laptop",
+    featured: false,
+    author: authors.growth,
     body: [
       {
         heading: "Crawlability is a design decision",
@@ -196,13 +267,16 @@ export const posts: Post[] = [
     title: "Migrating a legacy system without a big-bang cutover",
     excerpt:
       "The safest way to replace an old platform is rarely to switch everything at once. There is a well-trodden middle path.",
-    category: "Engineering",
+    category: "engineering",
+    tags: ["Migration", "Legacy", "Architecture"],
     date: "November 2024",
     publishedAt: "2024-11-14",
     readingTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Engineering",
+    imageAlt: "Close-up of electronic circuitry showing a structured board",
+    featured: false,
+    author: authors.engineering,
     body: [
       {
         heading: "Why big-bang migrations fail",
@@ -235,13 +309,16 @@ export const posts: Post[] = [
     title: "Seven questions to ask before choosing a development partner",
     excerpt:
       "Capability claims are easy to make. The questions below reveal how a partner actually works within the first month.",
-    category: "Strategy",
+    category: "strategy",
+    tags: ["Sourcing", "Working with agencies", "Due diligence"],
     date: "October 2024",
     publishedAt: "2024-10-17",
     readingTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
-    author: "Global Infosoft Delivery",
+    imageAlt: "Colleagues reviewing a plan together on a shared screen",
+    featured: false,
+    author: authors.delivery,
     body: [
       {
         heading: "1. Who exactly will work on my project?",
@@ -287,6 +364,127 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "integrating-with-legacy-apis",
+    title: "What actually breaks when you integrate with an old API",
+    excerpt:
+      "The documentation is rarely the hard part. Rate limits, pagination, retries and inconsistent error shapes are where integrations fail in production.",
+    category: "engineering",
+    tags: ["API", "Integration", "Reliability"],
+    date: "September 2024",
+    publishedAt: "2024-09-19",
+    readingTime: "6 min read",
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Abstract network of connected points representing data flows",
+    featured: false,
+    author: authors.engineering,
+    body: [
+      {
+        heading: "The documentation is the easy part",
+        paragraphs: [
+          "Most integration guides show the happy path: a request, a clean response, a success code. Production traffic is nothing like the happy path, and the difference is where projects run into trouble.",
+        ],
+      },
+      {
+        heading: "Rate limits will shape your design",
+        paragraphs: [
+          "A provider allowing a hundred requests a minute changes how your sync job must be built. We design for the limit from the start — batching, queueing with backoff and caching — rather than discovering it when a job starts failing halfway through.",
+        ],
+      },
+      {
+        heading: "Pagination has more edge cases than people expect",
+        paragraphs: [
+          "Cursor pagination, page-number pagination and offset pagination all behave differently when records are added mid-scan. We pick one deliberately and test it against a live dataset, because an off-by-one here quietly drops records.",
+        ],
+      },
+      {
+        heading: "Errors are data, not exceptions",
+        paragraphs: [
+          "A provider that returns a 200 with an error body will break naive code. We validate the shape of every response before trusting it, and we treat a malformed response as a failure worth alerting on rather than a value to store.",
+        ],
+      },
+      {
+        heading: "Write down the behaviour before you build",
+        paragraphs: [
+          "We agree what happens on timeout, on partial failure and on a provider outage before writing the integration. Then the behaviour is predictable, testable and explainable to whoever maintains it next.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "writing-a-brief-that-gets-built",
+    title: "How to write a project brief that actually gets built",
+    excerpt:
+      "Most briefs describe a solution. The ones that work describe a situation, a constraint and a measure of success.",
+    category: "strategy",
+    tags: ["Briefing", "Scope", "Planning"],
+    date: "August 2024",
+    publishedAt: "2024-08-22",
+    readingTime: "5 min read",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    imageAlt: "Notebook and notes prepared on a desk beside a laptop",
+    featured: false,
+    author: authors.delivery,
+    body: [
+      {
+        heading: "Describe the situation, not the interface",
+        paragraphs: [
+          "A brief that opens with a list of screens has already skipped the interesting part. Start with what happens today, who it affects and why it is a problem. Screens are a consequence of that, and a supplier who only receives the screens will only deliver the screens.",
+        ],
+      },
+      {
+        heading: "Name the constraints",
+        paragraphs: [
+          "Deadlines, budget, existing systems, regulatory requirements, team skills, languages that must be supported. Constraints are not obstacles to be negotiated away — they are the boundary within which a good solution has to exist.",
+        ],
+      },
+      {
+        heading: "Say what success means",
+        paragraphs: [
+          "One or two measures that will tell you whether the project worked. Not a list of twenty. If a project cannot be measured, nobody can tell whether it should have been done differently.",
+        ],
+      },
+      {
+        heading: "Say what is out of scope",
+        paragraphs: [
+          "The most useful paragraph in a brief. Writing down what is explicitly excluded prevents the two worst outcomes: a feature nobody agreed to, and a scope that quietly grows until the timeline slips.",
+        ],
+      },
+      {
+        heading: "Let the supplier push back",
+        paragraphs: [
+          "A brief that cannot be questioned is a brief that will not be improved. If a supplier never disagrees with you, you are not talking to one — you are talking to a mirror.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+export const allTags = Array.from(
+  new Set(posts.flatMap((post) => post.tags)),
+).sort();
+
+export const getRelatedPosts = (slug: string, limit = 3) => {
+  const current = getPost(slug);
+  if (!current) return posts.slice(0, limit);
+
+  const scored = posts
+    .filter((post) => post.slug !== slug)
+    .map((post) => {
+      const sharedTags = post.tags.filter((tag) =>
+        current.tags.includes(tag),
+      ).length;
+      const sameCategory = post.category === current.category ? 2 : 0;
+      return { post, score: sharedTags + sameCategory };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, limit).map((entry) => entry.post);
+};
+
+export const getCategoryName = (slug: string) =>
+  categories.find((category) => category.slug === slug)?.name ?? slug;

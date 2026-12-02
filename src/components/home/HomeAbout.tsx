@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { companyStats } from "@/data/company";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading, PrimaryLink } from "@/components/site/primitives";
 
@@ -73,13 +72,29 @@ export function HomeAbout() {
           </Reveal>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {companyStats.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 0.06}>
-                <p className="font-display text-[30px] font-extrabold text-ink">
-                  {stat.value}
+            {[
+              {
+                value: "Fixed scope",
+                label:
+                  "Written proposals with a clear scope and price before any build starts.",
+              },
+              {
+                value: "Documented",
+                label:
+                  "Briefs, architecture notes, runbooks and training prepared as we go.",
+              },
+              {
+                value: "Handed over",
+                label:
+                  "Source code, credentials and documentation transfer to you on delivery.",
+              },
+            ].map((item, i) => (
+              <Reveal key={item.value} delay={i * 0.06}>
+                <p className="font-display text-[22px] font-extrabold text-ink">
+                  {item.value}
                 </p>
                 <p className="mt-1 text-[13px] leading-snug text-brand-slate">
-                  {stat.label}
+                  {item.label}
                 </p>
               </Reveal>
             ))}

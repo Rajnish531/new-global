@@ -1,6 +1,13 @@
 import Image from "next/image";
-import { Globe2, Users2, ShieldCheck, Rocket } from "lucide-react";
-import { companyStats, differentiators, values } from "@/data/company";
+import { Globe2, Users2, ShieldCheck, Rocket, CircleCheck } from "lucide-react";
+import {
+  differentiators,
+  qualityPractices,
+  securityPractices,
+  supportTiers,
+  teamRoles,
+  values,
+} from "@/data/company";
 import { Reveal } from "@/components/site/Reveal";
 import {
   CTABand,
@@ -72,17 +79,30 @@ export default function AboutPage() {
                 className="h-[340px] w-full object-cover sm:h-[460px]"
               />
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-4">
-              {companyStats.map((stat) => (
+            <div className="mt-6 grid gap-4">
+              {[
+                {
+                  title: "One team, start to finish",
+                  text: "Strategy, design, engineering and delivery sit together, so there is no handover between a promise made and a promise delivered.",
+                },
+                {
+                  title: "Senior people on the work",
+                  text: "The engineers in your kick-off call are the engineers writing the code. We do not sell a senior team and staff the project differently.",
+                },
+                {
+                  title: "Documented and handed over",
+                  text: "Source code, infrastructure access and documentation transfer to you at the end of every project.",
+                },
+              ].map((item) => (
                 <div
-                  key={stat.label}
+                  key={item.title}
                   className="rounded-2xl border border-brand-line bg-brand-cloud p-5"
                 >
-                  <p className="font-display text-[26px] font-extrabold text-ink">
-                    {stat.value}
+                  <p className="font-display text-[14.5px] font-bold text-ink">
+                    {item.title}
                   </p>
-                  <p className="mt-1 text-[12.5px] leading-snug text-brand-slate">
-                    {stat.label}
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-brand-slate">
+                    {item.text}
                   </p>
                 </div>
               ))}
@@ -189,6 +209,140 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-white py-20 lg:py-24">
+        <div className="gi-container">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="How the team is structured"
+              title="Who does what, and what you can hold us to"
+              description="We do not publish individual names without a reason to. What we do publish is the structure of the team and the commitment attached to each part of it — because that is what actually determines how a project runs."
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {teamRoles.map((role, i) => (
+              <Reveal key={role.role} delay={(i % 3) * 0.07}>
+                <div className="flex h-full flex-col rounded-2xl border border-brand-line bg-white p-7">
+                  <h3 className="font-display text-[16.5px] font-bold leading-snug text-ink">
+                    {role.role}
+                  </h3>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-brand-slate">
+                    {role.responsibility}
+                  </p>
+                  <p className="mt-5 border-t border-brand-line pt-4 text-[13px] leading-relaxed text-ink/75">
+                    <span className="font-semibold text-brand-blue">
+                      Our commitment:
+                    </span>{" "}
+                    {role.commitment}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-navy py-20 lg:py-24">
+        <div className="absolute inset-0 gi-grid-lines opacity-70" />
+        <div className="gi-container relative">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Quality assurance"
+              title="How we make sure it works before you find out"
+              description="Quality is a set of habits in the pipeline, not a phase that happens the week before launch. These are the practices we apply on every project."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] md:grid-cols-2 lg:grid-cols-3">
+            {qualityPractices.map((practice, i) => (
+              <Reveal key={practice.title} delay={(i % 3) * 0.07}>
+                <div className="h-full bg-navy p-7 transition-colors duration-400 hover:bg-navy-soft">
+                  <span className="font-display text-[12px] font-extrabold tracking-[0.14em] text-brand-cyan">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 font-display text-[17px] font-bold leading-snug text-white">
+                    {practice.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/55">
+                    {practice.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="Security & data protection"
+              title="How we protect your systems and your data"
+              description="A defined security baseline applied to every engagement, whether it is a marketing site or an operational platform holding live data."
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {securityPractices.map((practice, i) => (
+              <Reveal key={practice.title} delay={(i % 3) * 0.07}>
+                <div className="h-full rounded-2xl border border-brand-line bg-white p-7">
+                  <h3 className="font-display text-[16.5px] font-bold leading-snug text-ink">
+                    {practice.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-brand-slate">
+                    {practice.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 lg:py-24">
+        <div className="gi-container">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="Support & maintenance"
+              title="Three ways to work with us after launch"
+              description="You are not locked into anything. Support is included for the first month, optional as a retainer, and skippable entirely if you would rather run it yourself."
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            {supportTiers.map((tier, i) => (
+              <Reveal key={tier.name} delay={i * 0.07}>
+                <div className="flex h-full flex-col rounded-2xl border border-brand-line bg-brand-cloud/60 p-7">
+                  <h3 className="font-display text-[17px] font-bold text-ink">
+                    {tier.name}
+                  </h3>
+                  <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-blue">
+                    {tier.window}
+                  </p>
+                  <p className="mt-4 flex-1 text-[13.5px] leading-relaxed text-brand-slate">
+                    {tier.description}
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-brand-line pt-5">
+                    {tier.includes.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-[13px] leading-snug text-ink/80"
+                      >
+                        <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

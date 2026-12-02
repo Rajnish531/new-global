@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Info } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projectKindMeta, projects } from "@/data/projects";
 import { Reveal } from "@/components/site/Reveal";
 import {
   CTABand,
@@ -14,7 +14,7 @@ import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Portfolio",
   description:
-    "Illustrative concept projects by Global Infosoft: resort direct booking, retail ERP and warehouse, B2B CRM automation and an e-commerce storefront.",
+    "Our portfolio, clearly labelled: client projects, our own internal products, and concept demonstrations built to show our approach and interface standards.",
   path: "/portfolio",
 });
 
@@ -32,8 +32,8 @@ export default function PortfolioPage() {
       />
       <PageHero
         eyebrow="Portfolio"
-        title="Concept work that shows how we build"
-        description="A portfolio of illustrative projects, each built around a real operational problem in a specific sector. All interfaces use sample data, clearly labelled, so nothing here is presented as a client result."
+        title="Every entry is labelled for exactly what it is"
+        description="We separate our work into three categories and say so on every entry: work delivered for clients, products we build and run ourselves, and concept demonstrations built on sample data. Nothing is dressed up as a client result."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
       />
 
@@ -46,16 +46,44 @@ export default function PortfolioPage() {
               </span>
               <p className="text-[13.5px] leading-relaxed text-brand-slate">
                 <span className="font-semibold text-ink">
-                  Illustrative concepts.
+                  How to read this portfolio.
                 </span>{" "}
-                These showcases are our own sample projects created to demonstrate
-                design and engineering standards. No real customer, engagement,
-                revenue figure or performance outcome is represented.
+                Client projects are published with written permission. Internal
+                products are our own tooling. Concept demonstrations are
+                illustrative showcases built with sample data to demonstrate our
+                design and engineering standards — no customer, engagement or
+                performance figure is represented by them.
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {(Object.keys(projectKindMeta) as (keyof typeof projectKindMeta)[]).map(
+              (kind, i) => (
+                <Reveal key={kind} delay={i * 0.06}>
+                  <div className="h-full rounded-2xl border border-brand-line p-6">
+                    <span className="inline-flex rounded-full bg-ink px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white">
+                      {projectKindMeta[kind].badge}
+                    </span>
+                    <p className="mt-3.5 font-display text-[15px] font-bold text-ink">
+                      {projectKindMeta[kind].label}
+                    </p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-brand-slate">
+                      {projectKindMeta[kind].description}
+                    </p>
+                    <p className="mt-4 text-[12.5px] font-semibold text-brand-blue">
+                      {projects.filter((project) => project.kind === kind).length}{" "}
+                      {projects.filter((project) => project.kind === kind).length === 1
+                        ? "entry"
+                        : "entries"}
+                    </p>
+                  </div>
+                </Reveal>
+              ),
+            )}
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {projects.map((project, i) => {
               const accent = accentStyles[project.accent];
               return (
@@ -73,8 +101,8 @@ export default function PortfolioPage() {
                         className="h-[280px] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent opacity-70" />
-                      <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-ink/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80 backdrop-blur-sm">
-                        Illustrative concept
+                      <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-ink/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/85 backdrop-blur-sm">
+                        {project.kindLabel}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-7">
@@ -83,9 +111,6 @@ export default function PortfolioPage() {
                           className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${accent.text}`}
                         >
                           {project.sector}
-                        </span>
-                        <span className="text-[11.5px] text-brand-slate">
-                          {project.clientType}
                         </span>
                       </div>
                       <h2 className="mt-3 font-display text-[22px] font-extrabold leading-tight text-ink transition-colors group-hover:text-brand-blue">
@@ -164,7 +189,7 @@ export default function PortfolioPage() {
 
       <CTABand
         title="Your project deserves something real"
-        description="These are concepts. What we would build for you would be scoped around your operation, your data and the decisions you need to make with it."
+        description="These are showcases of how we work. What we would build for you would be scoped around your operation, your data and the decisions you need to make with it."
       />
     </>
   );

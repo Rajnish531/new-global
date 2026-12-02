@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
 import { LogoMark } from "@/components/site/Logo";
 import { Eyebrow } from "@/components/site/primitives";
@@ -41,18 +41,22 @@ export function Hero() {
             </span>
           </div>
 
-          <h1 className="gi-text-balance mt-7 font-display text-[36px] font-extrabold leading-[1.06] text-white sm:text-[52px] lg:text-[62px]">
-            Technology That Moves{" "}
+          <h1 className="gi-text-balance mt-7 font-display text-[36px] font-extrabold leading-[1.06] text-white sm:text-[50px] lg:text-[60px]">
+            Software That Works{" "}
             <span className="relative whitespace-nowrap">
               <span className="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-magenta bg-clip-text text-transparent">
-                Your Business
-              </span>
-            </span>{" "}
-            Forward.
+                the Way Your
+              </span>{" "}
+            </span>
+            Business Does.
           </h1>
 
           <p className="gi-text-pretty mt-6 max-w-xl text-[16px] leading-relaxed text-white/62 sm:text-[17.5px]">
-            {site.description}
+            We help businesses build better websites, simplify daily operations
+            and bring their systems together through practical software
+            solutions. From custom web applications and ERP platforms to CRM
+            systems and digital marketing, we work closely with you to solve
+            real business problems.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -67,7 +71,6 @@ export function Hero() {
               href="/services"
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.03] px-7 py-4 text-[15px] font-semibold text-white/85 backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:bg-white/[0.07] hover:text-white"
             >
-              <PlayCircle className="h-4 w-4 text-brand-cyan" />
               Explore Our Solutions
             </Link>
           </div>
@@ -79,7 +82,7 @@ export function Hero() {
                 {site.name}
               </p>
               <p className="mt-0.5 text-[12.5px] text-white/45">
-                Web · Software · ERP · CRM · Cloud
+                Web · Software · ERP · CRM · Mobile · Cloud
               </p>
             </div>
           </div>

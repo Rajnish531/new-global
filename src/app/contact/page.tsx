@@ -1,5 +1,6 @@
-import { Clock, Globe2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Globe2, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { ConsultationBooking } from "@/components/site/ConsultationBooking";
 import { Reveal } from "@/components/site/Reveal";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SectionHeading } from "@/components/site/primitives";
@@ -27,6 +28,12 @@ export default function ContactPage() {
       label: "Phone",
       value: site.phone,
       href: `tel:${site.phone.replace(/[^+\d]/g, "")}`,
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: site.whatsapp,
+      href: `https://wa.me/${site.whatsapp.replace(/[^\d]/g, "")}`,
     },
     {
       icon: MapPin,
@@ -173,6 +180,34 @@ export default function ContactPage() {
 
           <Reveal delay={0.1}>
             <EnquiryForm />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-brand-cloud py-20 lg:py-24">
+        <div className="gi-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              tone="light"
+              eyebrow="Prefer a scheduled call?"
+              title="Book a free 30-minute consultation"
+              description="Pick a slot, tell us what you are trying to solve, and we will come to the call with context. No payment, no obligation, and no slide deck."
+            />
+            <ul className="mt-8 space-y-3">
+              {[
+                "A senior engineer joins the call, not a salesperson.",
+                "We use the time to understand the problem, not to pitch a service.",
+                "You leave with a clear view of what is realistic and what it takes.",
+              ].map((point) => (
+                <li key={point} className="flex gap-3 text-[14px] leading-relaxed text-brand-slate">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ConsultationBooking />
           </Reveal>
         </div>
       </section>

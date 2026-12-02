@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Layers, ShieldAlert } from "lucide-react";
-import { getProject, projects } from "@/data/projects";
+import { getProject, projectKindMeta, projects } from "@/data/projects";
 import { Reveal } from "@/components/site/Reveal";
+import { ProjectScreenPreview } from "@/components/site/ProjectScreenPreview";
 import {
   CTABand,
   GhostLink,
@@ -45,18 +46,13 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const accent = accentStyles[project.accent];
+  const kindMeta = projectKindMeta[project.kind];
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Portfolio", href: "/portfolio" },
     { label: project.name },
-  ];
-
-  const mockScreens = [
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80",
   ];
 
   return (
@@ -78,12 +74,12 @@ export default async function ProjectPage({
             },
             about: project.sector,
             keywords: project.stack.join(", "),
-            creativeWorkStatus: "Illustrative concept",
+            creativeWorkStatus: kindMeta.label,
           },
         ]}
       />
       <PageHero
-        eyebrow={`${project.sector} — concept project`}
+        eyebrow={`${project.sector} — ${kindMeta.label.toLowerCase()}`}
         title={project.name}
         description={project.summary}
         image={project.image}
@@ -98,16 +94,21 @@ export default async function ProjectPage({
       <section className="bg-white py-16 lg:py-20">
         <div className="gi-container">
           <Reveal>
-            <div className="flex flex-col gap-4 rounded-2xl border border-brand-magenta/30 bg-brand-magenta/[0.05] p-6 sm:flex-row sm:items-start">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-magenta/12 text-brand-magenta">
+            <div className="flex flex-col gap-4 rounded-2xl border border-brand-blue/25 bg-brand-blue/[0.04] p-6 sm:flex-row sm:items-start">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-blue/12 text-brand-blue">
                 <ShieldAlert className="h-5 w-5" />
               </span>
-              <p className="text-[13.5px] leading-relaxed text-brand-slate">
-                <span className="font-semibold text-ink">
-                  Illustrative concept project.
-                </span>{" "}
-                {project.disclaimer}
-              </p>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
+                  {kindMeta.badge}
+                </p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-brand-slate">
+                  <span className="font-semibold text-ink">
+                    {kindMeta.label}.
+                  </span>{" "}
+                  {project.kindNote}
+                </p>
+              </div>
             </div>
           </Reveal>
 
@@ -172,8 +173,8 @@ export default async function ProjectPage({
           <Reveal>
             <SectionHeading
               eyebrow="Approach"
-              title="How this concept was structured"
-              description="The delivery sequence we would follow for a comparable engagement."
+              title="How this work was structured"
+              description="The delivery sequence we follow for a comparable engagement."
             />
           </Reveal>
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] md:grid-cols-2">
@@ -227,28 +228,14 @@ export default async function ProjectPage({
             <SectionHeading
               tone="light"
               eyebrow="Interface direction"
-              title="How the concept looks in practice"
+              title="How it looks in practice"
               description="Representative screens showing the visual language and information density we design to."
             />
           </Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {mockScreens.map((screen, i) => (
-              <Reveal key={screen} delay={i * 0.07}>
-                <div className="overflow-hidden rounded-2xl border border-brand-line bg-white">
-                  <Image
-                    src={screen}
-                    alt={`${project.name} interface concept screen ${i + 1}`}
-                    width={1200}
-                    height={800}
-                    className="h-[220px] w-full object-cover sm:h-[250px]"
-                  />
-                  <div className="flex items-center justify-between px-5 py-3.5">
-                    <span className="text-[12.5px] font-medium text-ink/70">
-                      Concept screen {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[11px] text-brand-slate">Sample data</span>
-                  </div>
-                </div>
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {project.screens.map((screen, i) => (
+              <Reveal key={screen.title} delay={(i % 2) * 0.07}>
+                <ProjectScreenPreview screen={screen} index={i} />
               </Reveal>
             ))}
           </div>
@@ -261,6 +248,11 @@ export default async function ProjectPage({
               <p className="gi-text-pretty mt-3 text-[14.5px] leading-relaxed text-brand-slate">
                 {project.outcome}
               </p>
+              {project.outcomeNote ? (
+                <p className="mt-3 text-[12.5px] leading-relaxed text-brand-slate">
+                  {project.outcomeNote}
+                </p>
+              ) : null}
             </div>
           </Reveal>
         </div>
@@ -281,7 +273,7 @@ export default async function ProjectPage({
           >
             <span>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
-                Next concept
+                Next entry
               </span>
               <span className="mt-1 block font-display text-[16px] font-bold text-ink transition-colors group-hover:text-brand-blue">
                 {next.name}
@@ -296,7 +288,7 @@ export default async function ProjectPage({
 
       <CTABand
         title="Let's build the real version"
-        description="This concept shows our approach. Your project would be scoped around your operation, your data and the outcomes you need to report on."
+        description="This showcase shows our approach. Your project would be scoped around your operation, your data and the outcomes you need to report on."
       />
     </>
   );

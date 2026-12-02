@@ -9,6 +9,8 @@ import {
   Headset,
   Search,
   Megaphone,
+  Smartphone,
+  ShoppingBag,
 } from "lucide-react";
 import { services } from "@/data/services";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
@@ -19,6 +21,8 @@ const icons = [
   Code2,
   Boxes,
   Users,
+  Smartphone,
+  ShoppingBag,
   Cloud,
   Headset,
   Search,
@@ -41,7 +45,7 @@ export function HomeServices() {
             <SectionHeading
               eyebrow="Our core services"
               title="Everything you need to run and grow on technology"
-              description="Eight disciplines, one accountable team. Engage a single service or combine several into a complete transformation programme."
+              description="Ten disciplines, one accountable team. Engage a single service or combine several into a complete programme."
             />
           </Reveal>
           <Reveal delay={0.1}>

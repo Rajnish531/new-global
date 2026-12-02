@@ -14,7 +14,7 @@ import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Website development, custom software, ERP, CRM, cloud, IT support, SEO and digital marketing — designed and delivered by Global Infosoft.",
+    "Website development, custom software, ERP, CRM, mobile apps, e-commerce, cloud, IT support, SEO and digital marketing — designed and delivered by Global Infosoft.",
   path: "/services",
 });
 

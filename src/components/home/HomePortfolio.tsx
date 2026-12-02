@@ -15,9 +15,9 @@ export function HomePortfolio() {
           <Reveal>
             <SectionHeading
               tone="light"
-              eyebrow="Selected portfolio"
-              title="Concept work that shows how we think"
-              description="A selection of illustrative projects built around real operational problems. Every screen uses sample data so nothing here implies a real customer or performance claim."
+              eyebrow="Selected work"
+              title="Every entry is labelled for exactly what it is"
+              description="Client projects published with permission, our own internal products, and concept demonstrations built on sample data to show how we design and build. Nothing is dressed up as a client result."
             />
           </Reveal>
           <Reveal delay={0.1}>
@@ -47,7 +47,7 @@ export function HomePortfolio() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-ink/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80 backdrop-blur-sm">
-                  Illustrative concept
+                  {first.kindLabel}
                 </span>
               </div>
               <div className="p-7">
@@ -88,6 +88,9 @@ export function HomePortfolio() {
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-blue">
                       {project.sector}
                     </p>
+                    <span className="mt-1.5 self-start rounded-full bg-brand-cloud px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-slate">
+                      {project.kindLabel}
+                    </span>
                     <h3 className="mt-2 font-display text-[17px] font-bold leading-snug text-ink transition-colors group-hover:text-brand-blue">
                       {project.name}
                     </h3>
@@ -108,9 +111,10 @@ export function HomePortfolio() {
                   <Layers className="h-5 w-5" />
                 </span>
                 <p className="text-[13px] leading-relaxed text-brand-slate">
-                  Portfolio entries are concept showcases built on our own
-                  sample data. They illustrate our approach and interface
-                  standards — they are not client case studies.
+                  Portfolio entries are labelled individually as client work, our
+                  own internal products, or concept demonstrations built on
+                  sample data. Nothing on this page is presented as a client
+                  result unless it is one.
                 </p>
               </div>
             </StaggerItem>

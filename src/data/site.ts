@@ -1,12 +1,13 @@
 export const site = {
   name: "Global Infosoft",
   legalName: "Global Infosoft",
-  tagline: "Technology That Moves Your Business Forward.",
+  tagline: "Software That Works the Way Your Business Does.",
   description:
     "Global Infosoft builds websites, custom software and business management systems that help companies simplify operations, connect their teams and grow with confidence.",
   email: "info@globalinfosofts.com",
   salesEmail: "info@globalinfosofts.com",
   phone: "+91-9431515806",
+  whatsapp: "+91-9431515806",
   location:
     "Floor 2, House 7, Dayal Apartment, Transport Nagar, Dimna Road, Jamshedpur 831012",
   region: "Jamshedpur, Jharkhand, India",
@@ -52,6 +53,16 @@ export const mainNav: NavItem[] = [
         label: "CRM Development",
         href: "/services/crm-development",
         description: "Pipeline, customer records and sales automation.",
+      },
+      {
+        label: "Mobile App Development",
+        href: "/services/mobile-app-development",
+        description: "iOS and Android apps built for real-world conditions.",
+      },
+      {
+        label: "E-commerce Development",
+        href: "/services/ecommerce-development",
+        description: "Storefronts, checkout and commerce that convert.",
       },
       {
         label: "Cloud Solutions",
@@ -120,6 +131,14 @@ export const footerNav = [
       },
       { label: "ERP Development", href: "/services/erp-development" },
       { label: "CRM Development", href: "/services/crm-development" },
+      {
+        label: "Mobile App Development",
+        href: "/services/mobile-app-development",
+      },
+      {
+        label: "E-commerce Development",
+        href: "/services/ecommerce-development",
+      },
       { label: "Cloud Solutions", href: "/services/cloud-solutions" },
       { label: "IT Support", href: "/services/it-support" },
       { label: "SEO Services", href: "/services/seo-services" },

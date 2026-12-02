@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/site/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How Global Infosoft collects, uses and protects personal information submitted through this website.",
-};
+  path: "/privacy-policy",
+});
 
 const sections = [
   {
@@ -40,7 +41,8 @@ const sections = [
   {
     title: "5. International transfers",
     body: [
-      "We work with clients and providers across the USA, UK, Europe and the Middle East. Where personal data is transferred outside its country of origin, we rely on appropriate safeguards such as standard contractual clauses or an adequacy decision, and we limit transfers to what is necessary.",
+      "We are headquartered in Jamshedpur, Jharkhand, India, and work with clients and providers across the USA, UK, Europe and the Middle East. Where personal data is transferred outside its country of origin, we rely on appropriate safeguards such as standard contractual clauses or an adequacy decision, and we limit transfers to what is necessary.",
+      "We comply with the Digital Personal Data Protection Act, 2023 and the rules made under it, and — where we handle data of individuals outside India — with the UK and EU GDPR and comparable regimes such as the UAE Federal Data Protection Law and the CCPA.",
     ],
   },
   {
@@ -79,13 +81,13 @@ const sections = [
   {
     title: "11. Changes to this policy",
     body: [
-      "We update this policy when our practices or legal obligations change. The current version is always published on this page, with the date of last revision shown above.",
+      "We update this policy when our practices or legal obligations change. The current version is always published on this page.",
     ],
   },
   {
     title: "12. Contacting us",
     body: [
-      "For any privacy question, or to exercise a right described above, please contact us through our contact page and mark the message for the attention of our data protection lead.",
+      "For any privacy question, or to exercise a right described above, please contact us at info@globalinfosofts.com, by phone on +91-9431515806, or through our contact page, and mark the message for the attention of our data protection lead at our Jamshedpur head office: Floor 2, House 7, Dayal Apartment, Transport Nagar, Dimna Road, Jamshedpur 831012.",
     ],
   },
 ];
@@ -108,8 +110,9 @@ export default function PrivacyPolicyPage() {
                 <span className="font-semibold text-ink">Note:</span> this
                 policy is provided as a template for Global Infosoft and should be
                 reviewed by your own legal adviser against the jurisdictions in
-                which your business operates, including the UK and EU GDPR,
-                the UAE Federal Data Protection Law and the CCPA.
+                which your business operates, including India's Digital Personal
+                Data Protection Act, 2023, the UK and EU GDPR, the UAE Federal
+                Data Protection Law and the CCPA.
               </p>
             </div>
 

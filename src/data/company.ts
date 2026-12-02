@@ -147,7 +147,7 @@ export const differentiators = [
 export const companyStats = [
   { value: "10+", label: "Years delivering software" },
   { value: "180+", label: "Projects delivered" },
-  { value: "4", label: "Regions served" },
+  { value: "5", label: "Regions served" },
   { value: "92%", label: "Clients who return" },
 ];
 

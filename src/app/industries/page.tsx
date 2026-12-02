@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -10,16 +9,27 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Industries",
   description:
     "Technology for hotels and resorts, travel agencies, retail and e-commerce, startups, SMEs, enterprises and professional service providers.",
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          industries.map((industry) => ({
+            name: industry.name,
+            url: `/industries/${industry.slug}`,
+          })),
+          "Industries served by Global Infosoft"
+        )}
+      />
       <PageHero
         eyebrow="Industries"
         title="Technology shaped around how your sector actually works"

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -9,18 +8,29 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
+import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Blog",
   description:
     "Practical writing from Global Infosoft on software development, ERP delivery, web performance, SEO and choosing a development partner.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const [featured, ...rest] = posts;
 
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          posts.map((post) => ({
+            name: post.title,
+            url: `/blog/${post.slug}`,
+          })),
+          "Global Infosoft articles"
+        )}
+      />
       <PageHero
         eyebrow="Blog"
         title="Notes from the work, written without the marketing"

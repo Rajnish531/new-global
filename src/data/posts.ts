@@ -4,6 +4,7 @@ export type Post = {
   excerpt: string;
   category: string;
   date: string;
+  publishedAt: string;
   readingTime: string;
   image: string;
   author: string;
@@ -18,6 +19,7 @@ export const posts: Post[] = [
       "Commercial platforms are genuinely good at most things. The question is whether they are good at the specific thing that is costing you money every day.",
     category: "Strategy",
     date: "March 2025",
+    publishedAt: "2025-03-18",
     readingTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80",
@@ -60,6 +62,7 @@ export const posts: Post[] = [
       "Most ERP programmes do not fail technically. They fail in the discovery phase, quietly, in ways that are entirely avoidable.",
     category: "ERP",
     date: "February 2025",
+    publishedAt: "2025-02-20",
     readingTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
@@ -111,6 +114,7 @@ export const posts: Post[] = [
       "Performance work is cheapest before launch and most expensive afterwards. Here is the list we actually work through, in order.",
     category: "Engineering",
     date: "January 2025",
+    publishedAt: "2025-01-22",
     readingTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
@@ -155,6 +159,7 @@ export const posts: Post[] = [
       "Publishing more articles rarely fixes a site that cannot be crawled properly or does not answer the questions buyers actually type.",
     category: "Growth",
     date: "December 2024",
+    publishedAt: "2024-12-12",
     readingTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1553484771-371a605b060b9?auto=format&fit=crop&w=1400&q=80",
@@ -193,6 +198,7 @@ export const posts: Post[] = [
       "The safest way to replace an old platform is rarely to switch everything at once. There is a well-trodden middle path.",
     category: "Engineering",
     date: "November 2024",
+    publishedAt: "2024-11-14",
     readingTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
@@ -231,6 +237,7 @@ export const posts: Post[] = [
       "Capability claims are easy to make. The questions below reveal how a partner actually works within the first month.",
     category: "Strategy",
     date: "October 2024",
+    publishedAt: "2024-10-17",
     readingTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",

@@ -46,7 +46,11 @@ export function HomeContact() {
                 },
                 {
                   label: "Working with",
-                  value: "USA, UK, Europe and the Middle East",
+                  value: "India, USA, UK, Europe and the Middle East",
+                },
+                {
+                  label: "Head office",
+                  value: "Jamshedpur, Jharkhand, India",
                 },
                 {
                   label: "Confidentiality",

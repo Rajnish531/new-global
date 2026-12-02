@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Globe2, Users2, ShieldCheck, Rocket } from "lucide-react";
 import { companyStats, differentiators, values } from "@/data/company";
@@ -8,12 +7,14 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Us",
   description:
     "Global Infosoft is an international software development and IT solutions company building websites, custom software, ERP and CRM systems for growing organisations.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -47,10 +48,10 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Today we work with hotels, retailers, travel businesses,
-                  enterprises and growing teams across the USA, UK, Europe and
-                  the Middle East. The work spans corporate websites, custom
-                  applications, ERP and CRM platforms, cloud infrastructure and
-                  ongoing technical support.
+                  enterprises and growing teams across India, the USA, UK,
+                  Europe and the Middle East. The work spans corporate websites,
+                  custom applications, ERP and CRM platforms, cloud
+                  infrastructure and ongoing technical support.
                 </p>
                 <p>
                   What has not changed is the standard we hold ourselves to: a
@@ -156,7 +157,7 @@ export default function AboutPage() {
             {
               icon: Globe2,
               title: "International by default",
-              text: "Distributed delivery with deliberate overlap hours for the USA, UK, Europe and the Middle East. Documentation is written to be understood by someone who was not in the room.",
+              text: "Headquartered in Jamshedpur, India, delivering remotely with deliberate overlap hours for the USA, UK, Europe and the Middle East. Documentation is written to be understood by someone who was not in the room.",
             },
             {
               icon: Users2,

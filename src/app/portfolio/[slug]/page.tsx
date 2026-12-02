@@ -13,6 +13,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -26,11 +27,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.summary,
-    openGraph: { images: [project.image] },
-  };
+    path: `/portfolio/${project.slug}`,
+    image: project.image,
+  });
 }
 
 export default async function ProjectPage({
@@ -45,6 +47,11 @@ export default async function ProjectPage({
   const accent = accentStyles[project.accent];
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: project.name },
+  ];
 
   const mockScreens = [
     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
@@ -54,16 +61,33 @@ export default async function ProjectPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbLd(breadcrumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.name,
+            description: project.summary,
+            url: absoluteUrl(`/portfolio/${project.slug}`),
+            image: project.image,
+            creator: {
+              "@type": "Organization",
+              name: "Global Infosoft",
+              url: absoluteUrl("/"),
+            },
+            about: project.sector,
+            keywords: project.stack.join(", "),
+            creativeWorkStatus: "Illustrative concept",
+          },
+        ]}
+      />
       <PageHero
         eyebrow={`${project.sector} — concept project`}
         title={project.name}
         description={project.summary}
         image={project.image}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Portfolio", href: "/portfolio" },
-          { label: project.name },
-        ]}
+        breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <PrimaryLink href="/contact">Discuss a similar project</PrimaryLink>

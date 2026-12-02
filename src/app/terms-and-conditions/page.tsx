@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/site/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms and Conditions",
   description:
     "The terms that apply to the use of the Global Infosoft website and to engagements undertaken with us.",
-};
+  path: "/terms-and-conditions",
+});
 
 const sections = [
   {
@@ -17,7 +18,7 @@ const sections = [
   {
     title: "2. About this website",
     body: [
-      "This website is published by Global Infosoft. We take care to keep information accurate and up to date, but we do not warrant that every item is complete or current. Content is provided for general information and does not constitute professional advice.",
+      "This website is published by Global Infosoft, a company headquartered in Jamshedpur, Jharkhand, India. We take care to keep information accurate and up to date, but we do not warrant that every item is complete or current. Content is provided for general information and does not constitute professional advice.",
       "Portfolio entries on this site are illustrative concept projects created with sample data. They demonstrate our approach and design standards. They are not client case studies, and no real customer, engagement or performance outcome is represented.",
     ],
   },
@@ -51,7 +52,8 @@ const sections = [
   {
     title: "7. Governing law",
     body: [
-      "These terms are governed by the laws applicable at our place of establishment, and the courts there have exclusive jurisdiction, without prejudice to any mandatory consumer protections available to you where you live.",
+      "These terms are governed by the laws of India, which apply at our place of establishment in Jamshedpur, Jharkhand, and the courts there have exclusive jurisdiction, without prejudice to any mandatory consumer protections available to you where you live.",
+      "Where you engage us as a supplier, the governing law and jurisdiction of that engagement are set out in the written agreement we sign with you.",
     ],
   },
   {
@@ -63,7 +65,7 @@ const sections = [
   {
     title: "9. Contact",
     body: [
-      "Questions about these terms can be sent to us through our contact page. We will respond as soon as we reasonably can.",
+      "Questions about these terms can be sent to us through our contact page, or by email to info@globalinfosofts.com or by phone on +91-9431515806. We will respond as soon as we reasonably can.",
     ],
   },
 ];

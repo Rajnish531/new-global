@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Code2, Cpu, Database, Gauge, ShieldCheck, Smartphone } from "lucide-react";
 import { engagementModels, techGroups } from "@/data/technologies";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
@@ -7,12 +6,14 @@ import {
   PageHero,
   SectionHeading,
 } from "@/components/site/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Technologies",
   description:
     "The development stack used by Global Infosoft across frontend, backend, data, cloud, quality and mobile — chosen for maintainability.",
-};
+  path: "/technologies",
+});
 
 const principles = [
   {

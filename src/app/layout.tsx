@@ -6,6 +6,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { JsonLd, SITE_URL, absoluteUrl } from "@/lib/seo";
+import { site } from "@/data/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,8 +21,57 @@ const manrope = Manrope({
   display: "swap",
 });
 
+function organizationLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: site.name,
+        legalName: site.legalName,
+        url: absoluteUrl("/"),
+        logo: absoluteUrl(site.logo),
+        image: absoluteUrl(site.logo),
+        email: site.email,
+        telephone: site.phone,
+        foundingDate: site.founded,
+        description: site.description,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.streetAddress,
+          addressLocality: site.city,
+          addressRegion: site.state,
+          postalCode: site.postalCode,
+          addressCountry: site.countryCode,
+        },
+        areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: site.phone,
+            email: site.email,
+            contactType: "sales",
+            areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+            availableLanguage: ["English"],
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: absoluteUrl("/"),
+        name: site.name,
+        description: site.description,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+      },
+    ],
+  };
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://globalinfosoft.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Global Infosoft | Software Development, ERP & IT Solutions",
     template: "%s | Global Infosoft",
@@ -35,12 +86,33 @@ export const metadata: Metadata = {
     "business management systems",
     "IT solutions",
   ],
+  applicationName: site.name,
+  authors: [{ name: site.name, url: absoluteUrl("/about") }],
+  creator: site.name,
+  publisher: site.name,
   openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: absoluteUrl("/"),
+    siteName: site.name,
     title: "Global Infosoft | Technology That Moves Your Business Forward",
     description:
       "Websites, custom software and business management systems for ambitious companies worldwide.",
-    images: ["/brand/global-infosoft-logo.jpg"],
-    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Global Infosoft — Technology That Moves Your Business Forward",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Global Infosoft | Technology That Moves Your Business Forward",
+    description:
+      "Websites, custom software and business management systems for ambitious companies worldwide.",
+    images: ["/opengraph-image"],
   },
   icons: {
     icon: "/icon.jpg",
@@ -60,6 +132,7 @@ export default function RootLayout({
       >
         <TooltipProvider>
           <Toaster />
+          <JsonLd data={organizationLd()} />
           <div className="flex min-h-screen flex-col bg-white">
             <SiteHeader />
             <main className="flex-1">{children}</main>

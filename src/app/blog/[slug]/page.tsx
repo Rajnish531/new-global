@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getPost, posts } from "@/data/posts";
 import { Reveal } from "@/components/site/Reveal";
 import { CTABand } from "@/components/site/primitives";
+import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -19,11 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    openGraph: { images: [post.image] },
-  };
+    path: `/blog/${post.slug}`,
+    image: post.image,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({
@@ -37,10 +40,42 @@ export default async function BlogPostPage({
 
   const index = posts.findIndex((p) => p.slug === post.slug);
   const next = posts[(index + 1) % posts.length];
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Blog", href: "/blog" },
+    { label: post.title },
+  ];
 
   return (
     <>
       <article>
+        <JsonLd
+          data={[
+            breadcrumbLd(breadcrumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: post.title,
+              description: post.excerpt,
+              image: post.image,
+              url: absoluteUrl(`/blog/${post.slug}`),
+              datePublished: post.publishedAt,
+              articleSection: post.category,
+              author: {
+                "@type": "Organization",
+                name: post.author,
+                url: absoluteUrl("/about"),
+              },
+              publisher: {
+                "@type": "Organization",
+                name: "Global Infosoft",
+                url: absoluteUrl("/"),
+              },
+              mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+              keywords: post.category,
+            },
+          ]}
+        />
         <header className="relative overflow-hidden bg-ink">
           <div className="absolute inset-0 gi-grid-lines opacity-70" />
           <div

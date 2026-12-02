@@ -14,10 +14,19 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/primitives";
 import { faqs } from "@/data/company";
+import { JsonLd, faqLd, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Software Development, ERP & IT Solutions",
+  description:
+    "Global Infosoft builds websites, custom software, ERP and CRM systems that help companies simplify operations, connect their teams and grow with confidence.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqLd(faqs)} />
       <Hero />
       <HomeAbout />
       <HomeServices />

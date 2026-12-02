@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Clock, Globe2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Reveal } from "@/components/site/Reveal";
@@ -6,12 +5,14 @@ import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { SectionHeading } from "@/components/site/primitives";
 import { faqs } from "@/data/company";
 import { site } from "@/data/site";
+import { JsonLd, absoluteUrl, faqLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us",
   description:
     "Contact Global Infosoft to discuss a website, custom software, ERP, CRM or cloud project. We reply within one business day.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const details = [
@@ -30,7 +31,8 @@ export default function ContactPage() {
     {
       icon: MapPin,
       label: "Head office",
-      value: `${site.region} — ${site.location}`,
+      value: site.location,
+      sub: site.region,
     },
     {
       icon: Globe2,
@@ -46,6 +48,29 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={faqLd(faqs)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": `${absoluteUrl("/contact")}#localbusiness`,
+          name: site.name,
+          url: absoluteUrl("/contact"),
+          email: site.email,
+          telephone: site.phone,
+          image: absoluteUrl(site.logo),
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: site.streetAddress,
+            addressLocality: site.city,
+            addressRegion: site.state,
+            postalCode: site.postalCode,
+            addressCountry: site.countryCode,
+          },
+          areaServed: ["IN", "US", "GB", "Europe", "Middle East"],
+          openingHours: "Mo-Sa 09:30-18:30",
+        }}
+      />
       <section className="relative overflow-hidden bg-ink">
         <div className="absolute inset-0 gi-grid-lines opacity-70" />
         <div
@@ -103,6 +128,11 @@ export default function ContactPage() {
                         {detail.value}
                       </p>
                     )}
+                    {detail.sub ? (
+                      <p className="mt-1 text-[12.5px] text-white/45">
+                        {detail.sub}
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -131,10 +161,11 @@ export default function ContactPage() {
                 </span>
                 <p className="text-[13px] leading-relaxed text-white/55">
                   <span className="font-semibold text-white/85">
-                    Working across four regions.
+                    Working across five regions.
                   </span>{" "}
-                  We support clients in the USA, UK, Europe and the Middle East,
-                  with deliberate overlap hours so communication stays precise.
+                  Headquartered in Jamshedpur, India, and supporting clients in
+                  the USA, UK, Europe and the Middle East with deliberate overlap
+                  hours so communication stays precise.
                 </p>
               </div>
             </Reveal>

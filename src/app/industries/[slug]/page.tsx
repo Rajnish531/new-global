@@ -12,6 +12,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
@@ -25,11 +26,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
-  return {
+  return pageMetadata({
     title: industry.name,
     description: industry.intro,
-    openGraph: { images: [industry.image] },
-  };
+    path: `/industries/${industry.slug}`,
+    image: industry.image,
+  });
 }
 
 export default async function IndustryPage({
@@ -42,19 +44,40 @@ export default async function IndustryPage({
   if (!industry) notFound();
 
   const accent = accentStyles[industry.accent];
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Industries", href: "/industries" },
+    { label: industry.name },
+  ];
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbLd(breadcrumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: `${industry.name} technology`,
+            serviceType: industry.name,
+            description: industry.intro,
+            url: absoluteUrl(`/industries/${industry.slug}`),
+            image: industry.image,
+            provider: {
+              "@type": "Organization",
+              name: "Global Infosoft",
+              url: absoluteUrl("/"),
+            },
+            areaServed: ["US", "GB", "Europe", "Middle East"],
+          },
+        ]}
+      />
       <PageHero
         eyebrow={industry.navLabel}
         title={industry.headline}
         description={industry.intro}
         image={industry.image}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Industries", href: "/industries" },
-          { label: industry.name },
-        ]}
+        breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <PrimaryLink href="/contact">Discuss Your Project</PrimaryLink>

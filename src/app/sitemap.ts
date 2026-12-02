@@ -3,8 +3,9 @@ import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { projects } from "@/data/projects";
 import { posts } from "@/data/posts";
+import { SITE_URL } from "@/lib/seo";
 
-const base = "https://globalinfosoft.com";
+const base = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

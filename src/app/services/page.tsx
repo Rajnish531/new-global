@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -10,16 +9,27 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Website development, custom software, ERP, CRM, cloud, IT support, SEO and digital marketing — designed and delivered by Global Infosoft.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          services.map((service) => ({
+            name: service.name,
+            url: `/services/${service.slug}`,
+          })),
+          "Global Infosoft services"
+        )}
+      />
       <PageHero
         eyebrow="Services"
         title="Technology services that move the numbers that matter"

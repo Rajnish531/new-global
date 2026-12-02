@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Info } from "lucide-react";
@@ -10,16 +9,27 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, itemListLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Portfolio",
   description:
     "Illustrative concept projects by Global Infosoft: resort direct booking, retail ERP and warehouse, B2B CRM automation and an e-commerce storefront.",
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          projects.map((project) => ({
+            name: project.name,
+            url: `/portfolio/${project.slug}`,
+          })),
+          "Global Infosoft portfolio"
+        )}
+      />
       <PageHero
         eyebrow="Portfolio"
         title="Concept work that shows how we build"

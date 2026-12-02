@@ -13,6 +13,7 @@ import {
   SectionHeading,
   accentStyles,
 } from "@/components/site/primitives";
+import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -26,11 +27,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: service.name,
     description: service.heroIntro,
-    openGraph: { images: [service.image] },
-  };
+    path: `/services/${service.slug}`,
+    image: service.image,
+  });
 }
 
 export default async function ServicePage({
@@ -44,19 +46,52 @@ export default async function ServicePage({
 
   const accent = accentStyles[service.accent];
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: service.name },
+  ];
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbLd(breadcrumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            serviceType: service.name,
+            description: service.heroIntro,
+            url: absoluteUrl(`/services/${service.slug}`),
+            image: service.image,
+            provider: {
+              "@type": "Organization",
+              name: "Global Infosoft",
+              url: absoluteUrl("/"),
+            },
+            areaServed: ["US", "GB", "Europe", "Middle East"],
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: `${service.name} capabilities`,
+              itemListElement: service.capabilities.map((capability) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: capability.title,
+                  description: capability.description,
+                },
+              })),
+            },
+          },
+        ]}
+      />
       <PageHero
         eyebrow={service.navLabel}
         title={service.heroTitle}
         description={service.heroIntro}
         image={service.image}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: service.name },
-        ]}
+        breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <PrimaryLink href="/contact">Discuss Your Project</PrimaryLink>

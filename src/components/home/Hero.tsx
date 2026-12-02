@@ -93,7 +93,7 @@ export function Hero() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                 <span className="ml-3 rounded-md bg-white/[0.06] px-3 py-1 text-[11px] text-white/40">
-                  app.globalinfosoft.com
+                  app.globalinfosofts.com
                 </span>
               </div>
 

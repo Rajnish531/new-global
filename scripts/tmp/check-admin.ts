@@ -1,0 +1,10 @@
+import { db, pool } from "@/lib/db";
+import { adminUsers } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
+import { verifyPassword } from "@/lib/admin/password";
+const rows = await db.select({id:adminUsers.id,email:adminUsers.email,name:adminUsers.name,passwordHash:adminUsers.passwordHash,status:adminUsers.status}).from(adminUsers).where(eq(adminUsers.email,"owner@globalinfosofts.com"));
+const u = rows[0];
+console.log("found:", !!u, u?.email, u?.status);
+const env = process.env.ADMIN_PASSWORD ?? "";
+console.log("envPasswordMatches:", env ? await verifyPassword(env, u?.passwordHash) : "no-env");
+await pool.end();

@@ -2,7 +2,11 @@ import { techGroups } from "@/data/technologies";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading, PrimaryLink } from "@/components/site/primitives";
 
-export function HomeTech() {
+export function HomeTech({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-navy py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-70" />
@@ -16,9 +20,12 @@ export function HomeTech() {
       <div className="gi-container relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Technologies &amp; stack"
-            title="Chosen for maintainability, not fashion"
-            description="We use well-supported, widely understood technology. The goal is a system your team — or any competent team — can still maintain in five years, not a showcase of novelty."
+            eyebrow={eyebrow ?? "Technologies &amp; stack"}
+            title={title ?? "Chosen for maintainability, not fashion"}
+            description={
+              description ??
+              "We use well-supported, widely understood technology. The goal is a system your team — or any competent team — can still maintain in five years, not a showcase of novelty."
+            }
             align="center"
           />
         </Reveal>

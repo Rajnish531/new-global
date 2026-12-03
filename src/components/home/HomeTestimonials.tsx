@@ -1,9 +1,14 @@
 import { Quote, ShieldCheck, Handshake, FileText } from "lucide-react";
-import { approvedTestimonials } from "@/data/testimonials";
+import { getTestimonials } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
-export function HomeTestimonials() {
+export async function HomeTestimonials({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
+  const approvedTestimonials = await getTestimonials();
   if (approvedTestimonials.length > 0) {
     return (
       <section className="relative overflow-hidden bg-brand-cloud py-20 lg:py-28">
@@ -11,9 +16,11 @@ export function HomeTestimonials() {
           <Reveal>
             <SectionHeading
               tone="light"
-              eyebrow="Client feedback"
-              title="What clients say after working with us"
-              description="Published with the client's written permission."
+              eyebrow={eyebrow ?? "Client feedback"}
+              title={title ?? "What clients say after working with us"}
+              description={
+                description ?? "Published with the client's written permission."
+              }
               align="center"
             />
           </Reveal>

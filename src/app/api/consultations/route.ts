@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { consultations } from "@/lib/db/schema";
+import { bookings } from "@/lib/db/schema";
 import {
   consultationSchema,
   fieldErrors,
 } from "@/lib/enquiry-schema";
-import { checkSlot, CONSULTATION_TIMEZONE_LABEL } from "@/lib/availability";
+import {
+  checkSlot,
+  CONSULTATION_DURATION_MINUTES,
+  CONSULTATION_TIMEZONE_LABEL,
+} from "@/lib/availability";
 import { sendConsultationNotification } from "@/lib/email";
 import { allowRequest, clientKey } from "@/lib/rate-limit";
 
@@ -110,21 +114,20 @@ export async function POST(request: Request) {
 
   try {
     const [inserted] = await db
-      .insert(consultations)
+      .insert(bookings)
       .values({
         fullName: input.fullName,
         email: input.email.toLowerCase(),
         company: input.company || null,
         country: input.country || null,
         service: input.service,
-        preferredDate: slot.slot.date,
-        preferredTime: slot.slot.time,
         slotStart: new Date(slot.slot.start),
         timezone: CONSULTATION_TIMEZONE_LABEL,
+        durationMinutes: CONSULTATION_DURATION_MINUTES,
         notes: input.notes || null,
         status: "requested",
       })
-      .returning({ id: consultations.id });
+      .returning({ id: bookings.id });
 
     consultationId = inserted.id;
   } catch (error) {
@@ -167,12 +170,12 @@ export async function POST(request: Request) {
   });
 
   await db
-    .update(consultations)
+    .update(bookings)
     .set({
       emailDelivered: notification.delivered,
       emailError: notification.error ?? null,
     })
-    .where(eq(consultations.id, consultationId));
+    .where(eq(bookings.id, consultationId));
 
   if (!notification.delivered) {
     console.warn("[consultation] email not delivered", notification.error);

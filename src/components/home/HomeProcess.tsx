@@ -2,7 +2,11 @@ import { processSteps } from "@/data/company";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
-export function HomeProcess() {
+export function HomeProcess({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-ink py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-60" />
@@ -16,9 +20,12 @@ export function HomeProcess() {
       <div className="gi-container relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Our development process"
-            title="A delivery method built for visibility and control"
-            description="Six phases, each with defined outputs and a clear client checkpoint. You always know what is happening, what it is producing and what decision is needed from you."
+            eyebrow={eyebrow ?? "Our development process"}
+            title={title ?? "A delivery method built for visibility and control"}
+            description={
+              description ??
+              "Six phases, each with defined outputs and a clear client checkpoint. You always know what is happening, what it is producing and what decision is needed from you."
+            }
           />
         </Reveal>
 

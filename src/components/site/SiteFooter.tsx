@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Mail, MapPin, ArrowUpRight, Phone } from "lucide-react";
-import { footerNav, site } from "@/data/site";
+import { getFooterNav, getSiteSettings } from "@/lib/content";
 import { LogoMark } from "./Logo";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const [footerNav, site] = await Promise.all([getFooterNav(), getSiteSettings()]);
+
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />

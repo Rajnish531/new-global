@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { industries } from "@/data/industries";
+import { getIndustries } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
-export function HomeIndustries() {
+export async function HomeIndustries({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
+  const industries = await getIndustries();
+
   return (
     <section className="relative overflow-hidden bg-ink py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-60" />
@@ -18,9 +24,12 @@ export function HomeIndustries() {
       <div className="gi-container relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Industries we serve"
-            title="Sector knowledge that shortens every project"
-            description="We have worked inside hospitality, retail, travel, professional services and enterprise operations. That familiarity shows up in the details — the workflows we assume, the edge cases we raise, the questions we ask in week one."
+            eyebrow={eyebrow ?? "Industries we serve"}
+            title={title ?? "Sector knowledge that shortens every project"}
+            description={
+              description ??
+              "We have worked inside hospitality, retail, travel, professional services and enterprise operations. That familiarity shows up in the details — the workflows we assume, the edge cases we raise, the questions we ask in week one."
+            }
             align="center"
           />
         </Reveal>

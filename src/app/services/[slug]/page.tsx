@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { getService, services } from "@/data/services";
-import { getProject } from "@/data/projects";
+import { getService, getServices, getProjects } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import {
@@ -17,7 +16,10 @@ import {
 } from "@/components/site/primitives";
 import { JsonLd, absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const services = await getServices();
   return services.map((service) => ({ slug: service.slug }));
 }
 
@@ -27,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = await getService(slug);
   if (!service) return {};
   return pageMetadata({
     title: service.name,
@@ -43,14 +45,16 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = getService(slug);
+  const [service, allServices, allProjects] = await Promise.all([
+    getService(slug),
+    getServices(),
+    getProjects(),
+  ]);
   if (!service) notFound();
 
   const accent = accentStyles[service.accent];
-  const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const relatedProjects = ["website-development", "custom-software-development", "erp-development", "crm-development", "mobile-app-development", "ecommerce-development"]
-    .map((projectSlug) => getProject(projectSlug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project))
+  const others = allServices.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const relatedProjects = allProjects
     .filter((project) => project.stack.some((tech) => service.technologies.includes(tech)))
     .slice(0, 3);
   const breadcrumbs = [

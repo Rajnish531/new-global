@@ -1,4 +1,4 @@
-import { allTags, categories, posts } from "@/data/posts";
+import { getBlogIndex } from "@/lib/content";
 import { BlogExplorer } from "@/components/site/BlogExplorer";
 import { Reveal } from "@/components/site/Reveal";
 import {
@@ -15,7 +15,8 @@ export const metadata = pageMetadata({
   path: "/blog",
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const { posts, categories, tags } = await getBlogIndex();
   const featured = posts.find((post) => post.featured) ?? posts[0];
 
   return (
@@ -51,7 +52,7 @@ export default function BlogPage() {
               slug: category.slug,
               name: category.name,
             }))}
-            tags={allTags}
+            tags={tags}
             featuredSlug={featured.slug}
           />
         </div>

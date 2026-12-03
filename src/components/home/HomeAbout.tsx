@@ -18,7 +18,7 @@ const pillars = [
   },
 ];
 
-export function HomeAbout() {
+export function HomeAbout({ title, body }: { title?: string; body?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-white py-20 lg:py-28">
       <div className="absolute inset-x-0 top-0 h-px bg-brand-line" />
@@ -54,13 +54,12 @@ export function HomeAbout() {
           <Reveal>
             <Eyebrow tone="light">About Global Infosoft</Eyebrow>
             <h2 className="gi-text-balance mt-5 font-display text-[30px] font-extrabold leading-[1.12] text-ink sm:text-[38px] lg:text-[42px]">
-              A technology partner built for how modern companies actually work
+              {title ??
+                "A technology partner built for how modern companies actually work"}
             </h2>
             <p className="gi-text-pretty mt-6 text-[16px] leading-relaxed text-brand-slate">
-              Global Infosoft is an international software development and IT
-              solutions company. We partner with hotels, retailers, travel
-              businesses, enterprises and growing teams to design, build and run
-              the systems their operations depend on.
+              {body ??
+                "Global Infosoft is an international software development and IT solutions company. We partner with hotels, retailers, travel businesses, enterprises and growing teams to design, build and run the systems their operations depend on."}
             </p>
             <p className="gi-text-pretty mt-4 text-[16px] leading-relaxed text-brand-slate">
               Our work spans corporate websites, custom applications, ERP and CRM

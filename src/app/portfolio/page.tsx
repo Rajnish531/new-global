@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Info } from "lucide-react";
-import { projectKindMeta, projects } from "@/data/projects";
+import { projectKindMeta } from "@/data/projects";
+import { getProjects } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import {
   CTABand,
@@ -18,7 +19,8 @@ export const metadata = pageMetadata({
   path: "/portfolio",
 });
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const projects = await getProjects();
   return (
     <>
       <JsonLd

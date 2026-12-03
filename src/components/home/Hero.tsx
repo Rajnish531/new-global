@@ -7,7 +7,21 @@ import { Eyebrow } from "@/components/site/primitives";
 
 const bars = [38, 62, 48, 80, 58, 92, 70];
 
-export function Hero() {
+export function Hero({
+  headline,
+  subcopy,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+}: {
+  headline?: string;
+  subcopy?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+} = {}) {
   return (
     <section className="relative overflow-hidden bg-ink">
       <div className="absolute inset-0 gi-grid-lines opacity-80" />
@@ -42,36 +56,37 @@ export function Hero() {
           </div>
 
           <h1 className="gi-text-balance mt-7 font-display text-[36px] font-extrabold leading-[1.06] text-white sm:text-[50px] lg:text-[60px]">
-            Software That Fits{" "}
-            <span className="relative whitespace-nowrap">
-              <span className="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-magenta bg-clip-text text-transparent">
-                the Way Your
-              </span>{" "}
-            </span>
-            Business Works.
+            {headline ?? (
+              <>
+                Software That Fits{" "}
+                <span className="relative whitespace-nowrap">
+                  <span className="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-magenta bg-clip-text text-transparent">
+                    the Way Your
+                  </span>{" "}
+                </span>
+                Business Works.
+              </>
+            )}
           </h1>
 
           <p className="gi-text-pretty mt-6 max-w-xl text-[16px] leading-relaxed text-white/62 sm:text-[17.5px]">
-            We build websites, business software and digital solutions that help
-            companies manage their work more effectively. Whether you need a
-            professional website, a custom ERP system, a CRM platform or a
-            complete business application, we work with you to find the right
-            solution.
+            {subcopy ??
+              "We build websites, business software and digital solutions that help companies manage their work more effectively. Whether you need a professional website, a custom ERP system, a CRM platform or a complete business application, we work with you to find the right solution."}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/contact"
+              href={primaryHref ?? "/contact"}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-brand-cyan px-7 py-4 text-[15px] font-semibold text-white shadow-[0_18px_45px_-18px_rgba(8,124,235,1)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_26px_55px_-18px_rgba(8,200,212,0.95)]"
             >
-              Discuss Your Project
+              {primaryLabel ?? "Discuss Your Project"}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/portfolio"
+              href={secondaryHref ?? "/portfolio"}
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.03] px-7 py-4 text-[15px] font-semibold text-white/85 backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:bg-white/[0.07] hover:text-white"
             >
-              View Our Work
+              {secondaryLabel ?? "View Our Work"}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>

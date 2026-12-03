@@ -3,20 +3,23 @@ import { Reveal } from "@/components/site/Reveal";
 import { differentiators } from "@/data/company";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
-export function HomeWhy() {
+export function HomeWhy({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-white py-20 lg:py-28">
       <div className="gi-container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <Eyebrow tone="light">Why choose Global Infosoft</Eyebrow>
+            <Eyebrow tone="light">{eyebrow ?? "Why choose Global Infosoft"}</Eyebrow>
             <h2 className="gi-text-balance mt-5 font-display text-[30px] font-extrabold leading-[1.12] text-ink sm:text-[38px] lg:text-[42px]">
-              The difference is how we work, not just what we build
+              {title ?? "The difference is how we work, not just what we build"}
             </h2>
             <p className="gi-text-pretty mt-6 text-[16px] leading-relaxed text-brand-slate">
-              Anyone can produce a functional screen. The difference shows up in
-              the decisions you never see: how scope is handled, how code is
-              reviewed, what happens on launch night.
+              {description ??
+                "Anyone can produce a functional screen. The difference shows up in the decisions you never see: how scope is handled, how code is reviewed, what happens on launch night."}
             </p>
           </Reveal>
 

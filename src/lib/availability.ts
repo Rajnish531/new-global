@@ -1,25 +1,27 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { consultations } from "@/lib/db/schema";
+import { bookings } from "@/lib/db/schema";
+import {
+  DEFAULT_BOOKING_SETTINGS,
+  getBookingSettings,
+  type BookingSettings,
+} from "@/lib/booking-settings";
 
-/** All consultation times are handled in Indian Standard Time (UTC+5:30). */
+/**
+ * Consultation availability.
+ *
+ * The working calendar is generated from the saved booking settings in IST
+ * and reduced by the slots already taken in the `bookings` table. A slot can
+ * never be offered twice, because the database also holds a unique index.
+ */
+
 export const CONSULTATION_TIMEZONE = "Asia/Kolkata";
 export const CONSULTATION_TIMEZONE_LABEL = "IST (UTC+5:30)";
-export const CONSULTATION_DURATION_MINUTES = 30;
+export const CONSULTATION_DURATION_MINUTES =
+  DEFAULT_BOOKING_SETTINGS.durationMinutes;
 
 /** India observes no daylight saving, so a fixed offset is exact. */
 const IST_OFFSET_MINUTES = 330;
-
-/** Working day in IST: 09:30 to 18:30, Monday to Saturday. */
-const FIRST_SLOT_MINUTES = 9 * 60 + 30;
-const LAST_SLOT_START_MINUTES = 18 * 60;
-const SLOT_INTERVAL_MINUTES = 30;
-
-/** How far ahead we publish availability. */
-export const AVAILABILITY_DAYS = 21;
-
-/** Minimum notice before a slot can be requested. */
-const MIN_LEAD_MINUTES = 180;
 
 export type AvailabilitySlot = {
   /** Start instant in UTC, ISO 8601. */
@@ -76,11 +78,6 @@ function addDays(date: string, days: number): string {
   )}`;
 }
 
-/** Sunday is the only closed day. */
-function isSunday(date: string): boolean {
-  return calendarDate(date).getUTCDay() === 0;
-}
-
 function weekdayLabel(date: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     weekday: "short",
@@ -97,19 +94,26 @@ function dayLabel(date: string): string {
 }
 
 /** Every slot that exists for a given IST date, before bookings are applied. */
-export function slotsForDate(date: string): AvailabilitySlot[] {
+export function slotsForDate(
+  date: string,
+  settings: BookingSettings = DEFAULT_BOOKING_SETTINGS,
+): AvailabilitySlot[] {
   const midnight = istMidnightUtc(date);
   const slots: AvailabilitySlot[] = [];
 
+  const lastStart = settings.endMinutes - settings.durationMinutes;
+
   for (
-    let minutes = FIRST_SLOT_MINUTES;
-    minutes <= LAST_SLOT_START_MINUTES;
-    minutes += SLOT_INTERVAL_MINUTES
+    let minutes = settings.startMinutes;
+    minutes <= lastStart;
+    minutes += settings.intervalMinutes
   ) {
     const startUtc = new Date(midnight + minutes * 60_000);
-    const endUtc = new Date(startUtc.getTime() + CONSULTATION_DURATION_MINUTES * 60_000);
+    const endUtc = new Date(
+      startUtc.getTime() + settings.durationMinutes * 60_000,
+    );
     const startTime = `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
-    const endMinutes = minutes + CONSULTATION_DURATION_MINUTES;
+    const endMinutes = minutes + settings.durationMinutes;
     const endTime = `${pad(Math.floor(endMinutes / 60))}:${pad(endMinutes % 60)}`;
 
     slots.push({
@@ -125,12 +129,19 @@ export function slotsForDate(date: string): AvailabilitySlot[] {
 }
 
 /** Dates we publish availability for, starting tomorrow in IST. */
-export function availableDates(now: Date = new Date()): string[] {
+export function availableDates(
+  now: Date = new Date(),
+  settings: BookingSettings = DEFAULT_BOOKING_SETTINGS,
+): string[] {
   const dates: string[] = [];
   let cursor = addDays(todayInIst(now), 1);
 
-  for (let i = 0; i < AVAILABILITY_DAYS; i += 1) {
-    if (!isSunday(cursor)) {
+  for (let i = 0; i < settings.horizonDays; i += 1) {
+    const weekday = calendarDate(cursor).getUTCDay();
+    if (
+      settings.workingDays.includes(weekday) &&
+      !settings.blockedDates.includes(cursor)
+    ) {
       dates.push(cursor);
     }
     cursor = addDays(cursor, 1);
@@ -139,43 +150,21 @@ export function availableDates(now: Date = new Date()): string[] {
   return dates;
 }
 
-/** Booked slots, keyed by `date|time`. Cancelled requests free their slot again. */
-async function bookedKeys(excludeConsultationId?: number): Promise<Set<string>> {
+/** Booked slot start instants. Cancelled bookings free their slot again. */
+async function bookedStarts(excludeBookingId?: number): Promise<Set<string>> {
   const rows = await db
-    .select({
-      id: consultations.id,
-      slotStart: consultations.slotStart,
-      preferredDate: consultations.preferredDate,
-      preferredTime: consultations.preferredTime,
-    })
-    .from(consultations)
+    .select({ id: bookings.id, slotStart: bookings.slotStart })
+    .from(bookings)
     .where(
-      excludeConsultationId
+      excludeBookingId
         ? and(
-            ne(consultations.id, excludeConsultationId),
-            inArray(consultations.status, ["requested", "confirmed"]),
+            ne(bookings.id, excludeBookingId),
+            inArray(bookings.status, ["requested", "confirmed"]),
           )
-        : inArray(consultations.status, ["requested", "confirmed"]),
+        : inArray(bookings.status, ["requested", "confirmed"]),
     );
 
-  // Keyed by the slot start instant so a slot can never be double booked.
-  return new Set(
-    rows.map((row) => {
-      if (row.slotStart) {
-        return new Date(row.slotStart).toISOString();
-      }
-      // Legacy rows written before slot_start existed.
-      const time = row.preferredTime.match(/(\d{1,2}:\d{2})/)?.[1] ?? row.preferredTime;
-      return new Date(
-        istMidnightUtc(row.preferredDate) + toMinutes(time) * 60_000,
-      ).toISOString();
-    }),
-  );
-}
-
-function toMinutes(time: string): number {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
+  return new Set(rows.map((row) => new Date(row.slotStart).toISOString()));
 }
 
 export type AvailabilityResult = {
@@ -187,20 +176,21 @@ export type AvailabilityResult = {
 };
 
 /**
- * Real availability: generated from the working calendar in IST and reduced by
- * the slots already requested in the database.
+ * Real availability: generated from the saved working calendar in IST and
+ * reduced by the slots already booked in the database.
  */
 export async function getAvailability(
   now: Date = new Date(),
 ): Promise<AvailabilityResult> {
-  const dates = availableDates(now);
-  const booked = await bookedKeys();
-  const leadCutoff = now.getTime() + MIN_LEAD_MINUTES * 60_000;
+  const settings = await getBookingSettings();
+  const dates = availableDates(now, settings);
+  const booked = await bookedStarts();
+  const leadCutoff = now.getTime() + settings.leadMinutes * 60_000;
 
   const days: AvailabilityDay[] = [];
 
   for (const date of dates) {
-    const slots = slotsForDate(date).filter((slot) => {
+    const slots = slotsForDate(date, settings).filter((slot) => {
       if (new Date(slot.start).getTime() < leadCutoff) return false;
       return !booked.has(new Date(slot.start).toISOString());
     });
@@ -216,7 +206,7 @@ export async function getAvailability(
   return {
     timezone: CONSULTATION_TIMEZONE,
     timezoneLabel: CONSULTATION_TIMEZONE_LABEL,
-    durationMinutes: CONSULTATION_DURATION_MINUTES,
+    durationMinutes: settings.durationMinutes,
     generatedAt: now.toISOString(),
     days,
   };
@@ -235,14 +225,25 @@ export async function checkSlot(
   time: string,
   now: Date = new Date(),
 ): Promise<SlotCheck> {
-  const slot = slotsForDate(date).find((candidate) => candidate.time === time);
+  const settings = await getBookingSettings();
+
+  if (settings.blockedDates.includes(date)) {
+    return { ok: false, reason: "invalid" };
+  }
+
+  const slot = slotsForDate(date, settings).find(
+    (candidate) => candidate.time === time,
+  );
   if (!slot) return { ok: false, reason: "invalid" };
 
-  if (new Date(slot.start).getTime() < now.getTime() + MIN_LEAD_MINUTES * 60_000) {
+  if (
+    new Date(slot.start).getTime() <
+    now.getTime() + settings.leadMinutes * 60_000
+  ) {
     return { ok: false, reason: "unavailable" };
   }
 
-  const booked = await bookedKeys();
+  const booked = await bookedStarts();
   if (booked.has(new Date(slot.start).toISOString())) {
     return { ok: false, reason: "unavailable" };
   }

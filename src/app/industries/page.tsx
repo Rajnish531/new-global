@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { industries } from "@/data/industries";
+import { getIndustries } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import {
   CTABand,
@@ -18,7 +18,8 @@ export const metadata = pageMetadata({
   path: "/industries",
 });
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const industries = await getIndustries();
   return (
     <>
       <JsonLd

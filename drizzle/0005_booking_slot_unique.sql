@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "bookings_slot_unique" ON "bookings" USING btree ("slot_start") WHERE status in ('requested', 'confirmed');

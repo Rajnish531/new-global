@@ -71,7 +71,11 @@ const outcomes = [
   "Systems that keep running when the person who built them leaves",
 ];
 
-export function HomeSolutions() {
+export function HomeSolutions({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-navy py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-70" />
@@ -91,9 +95,12 @@ export function HomeSolutions() {
       <div className="gi-container relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Business solutions"
-            title="The systems behind a business that runs itself"
-            description="Four kinds of business, four different starting points — but the same discipline underneath: understand the process, design around it, and hand over something your team can actually run."
+            eyebrow={eyebrow ?? "Business solutions"}
+            title={title ?? "The systems behind a business that runs itself"}
+            description={
+              description ??
+              "Four kinds of business, four different starting points — but the same discipline underneath: understand the process, design around it, and hand over something your team can actually run."
+            }
             align="center"
           />
         </Reveal>

@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { ChromeGate } from "@/components/site/ChromeGate";
 import { JsonLd, SITE_URL, absoluteUrl } from "@/lib/seo";
 import { site } from "@/data/site";
 
@@ -133,9 +134,9 @@ export default function RootLayout({
           <Toaster />
           <JsonLd data={organizationLd()} />
           <div className="flex min-h-screen flex-col bg-white">
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <ChromeGate header={<SiteHeader />} footer={<SiteFooter />}>
+              <main className="flex-1">{children}</main>
+            </ChromeGate>
           </div>
         </TooltipProvider>
         <Script src="https://cdn.jsdelivr.net/gh/IdeavoAI/ideavo-scripts@latest/scripts/ideavo.min.js" />

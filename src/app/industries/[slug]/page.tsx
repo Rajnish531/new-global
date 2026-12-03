@@ -3,9 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CircleCheck, Layers } from "lucide-react";
-import { getIndustry, industries } from "@/data/industries";
-import { getProject } from "@/data/projects";
-import { getService } from "@/data/services";
+import {
+  getIndustry,
+  getIndustries,
+  getProjects,
+  getServices,
+} from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import {
@@ -18,7 +21,10 @@ import {
 } from "@/components/site/primitives";
 import { JsonLd, absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const industries = await getIndustries();
   return industries.map((industry) => ({ slug: industry.slug }));
 }
 
@@ -28,7 +34,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const industry = await getIndustry(slug);
   if (!industry) return {};
   return pageMetadata({
     title: `${industry.name} Software Solutions`,
@@ -44,13 +50,21 @@ export default async function IndustryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const [industry, allProjects, allServices] = await Promise.all([
+    getIndustry(slug),
+    getProjects(),
+    getServices(),
+  ]);
   if (!industry) notFound();
 
   const accent = accentStyles[industry.accent];
-  const relatedProject = getProject(industry.caseSlug);
+  const relatedProject = allProjects.find(
+    (project) => project.slug === industry.caseSlug,
+  );
   const relatedServices = industry.relatedServices
-    .map((serviceSlug) => getService(serviceSlug))
+    .map((serviceSlug) =>
+      allServices.find((service) => service.slug === serviceSlug),
+    )
     .filter((service): service is NonNullable<typeof service> => Boolean(service));
   const breadcrumbs = [
     { label: "Home", href: "/" },

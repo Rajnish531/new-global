@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { services } from "@/data/services";
+import { getServices } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import {
   CTABand,
@@ -18,7 +18,8 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
   return (
     <>
       <JsonLd

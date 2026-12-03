@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Layers, ShieldAlert } from "lucide-react";
-import { getProject, projectKindMeta, projects } from "@/data/projects";
+import { projectKindMeta } from "@/data/projects";
+import { getProject, getProjects } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { ProjectScreenPreview } from "@/components/site/ProjectScreenPreview";
 import {
@@ -16,7 +17,10 @@ import {
 } from "@/components/site/primitives";
 import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));
 }
 
@@ -26,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return {};
   return pageMetadata({
     title: project.name,
@@ -42,13 +46,16 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const [project, allProjects] = await Promise.all([
+    getProject(slug),
+    getProjects(),
+  ]);
   if (!project) notFound();
 
   const accent = accentStyles[project.accent];
   const kindMeta = projectKindMeta[project.kind];
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
+  const index = allProjects.findIndex((p) => p.slug === project.slug);
+  const next = allProjects[(index + 1) % allProjects.length];
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Portfolio", href: "/portfolio" },

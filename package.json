@@ -6,7 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "NODE_OPTIONS=--max-old-space-size=1024 tsc --noEmit"
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=1024 tsc --noEmit",
+    "seed": "bun run src/lib/db/seed.ts",
+    "check:admin": "bun run scripts/check-admin-api.ts",
+    "check:login": "bun run scripts/check-admin-login.ts",
+    "check:pages": "bun run scripts/check-admin-pages.ts",
+    "check:public": "bun run scripts/check-public-flows.ts",
+    "check:deep": "bun run scripts/check-cms-deep.ts",
+    "check": "bun run scripts/check-admin-login.ts && bun run scripts/check-admin-api.ts && bun run scripts/check-admin-pages.ts && bun run scripts/check-public-flows.ts && bun run scripts/check-cms-deep.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -60,6 +69,7 @@
     "react-resizable-panels": "^4",
     "recharts": "3.8.0",
     "resend": "^6.41.0",
+    "sharp": "^0.35.6",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",

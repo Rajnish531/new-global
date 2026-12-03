@@ -10,17 +10,15 @@ import {
   Clock,
   RefreshCw,
 } from "lucide-react";
-import {
-  getCategoryName,
-  getPost,
-  getRelatedPosts,
-  posts,
-} from "@/data/posts";
+import { getBlogCategories, getPost, getPostBundle, getPosts } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { CTABand } from "@/components/site/primitives";
 import { JsonLd, absoluteUrl, breadcrumbLd, pageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const posts = await getPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -30,7 +28,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return {};
   return pageMetadata({
     title: post.title,
@@ -61,13 +59,14 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) notFound();
-
-  const index = posts.findIndex((p) => p.slug === post.slug);
-  const next = posts[(index + 1) % posts.length];
-  const related = getRelatedPosts(post.slug, 3);
-  const categoryName = getCategoryName(post.category);
+  const [bundle, allCategories] = await Promise.all([
+    getPostBundle(slug),
+    getBlogCategories(),
+  ]);
+  if (!bundle) notFound();
+  const { post, next, related, categoryName } = bundle;
+  const nameForCategory = (value: string) =>
+    allCategories.find((category) => category.slug === value)?.name ?? value;
   const canonical = absoluteUrl(`/blog/${post.slug}`);
   const shareUrl = encodeURIComponent(canonical);
   const shareTitle = encodeURIComponent(post.title);
@@ -383,7 +382,7 @@ export default async function BlogPostPage({
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-blue">
-                      {getCategoryName(item.category)}
+                      {nameForCategory(item.category)}
                     </span>
                     <h3 className="mt-2.5 font-display text-[16.5px] font-bold leading-snug text-ink transition-colors group-hover:text-brand-blue">
                       {item.title}

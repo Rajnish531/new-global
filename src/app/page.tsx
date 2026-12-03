@@ -1,3 +1,5 @@
+import { getPageSections, getFaqs } from "@/lib/content";
+import { PageSections } from "@/components/blocks/PageSections";
 import { Hero } from "@/components/home/Hero";
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeServices } from "@/components/home/HomeServices";
@@ -12,7 +14,6 @@ import { HomeContact } from "@/components/home/HomeContact";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/primitives";
-import { faqs } from "@/data/company";
 import { JsonLd, faqLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -22,7 +23,28 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
+/**
+ * The homepage.
+ *
+ * When the owner has arranged blocks in the visual builder, those blocks are
+ * rendered instead. Until then the original hand-built layout is used, so the
+ * site never looks broken while the dashboard is being set up.
+ */
+export default async function HomePage() {
+  const [sections, faqs] = await Promise.all([
+    getPageSections("/"),
+    getFaqs("/"),
+  ]);
+
+  if (sections && sections.length) {
+    return (
+      <>
+        <JsonLd data={faqLd(faqs)} />
+        <PageSections sections={sections} />
+      </>
+    );
+  }
+
   return (
     <>
       <JsonLd data={faqLd(faqs)} />

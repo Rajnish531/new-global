@@ -2,7 +2,11 @@ import { Reveal } from "@/components/site/Reveal";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Eyebrow } from "@/components/site/primitives";
 
-export function HomeContact() {
+export function HomeContact({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-navy py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-70" />
@@ -22,14 +26,13 @@ export function HomeContact() {
       <div className="gi-container relative grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <Reveal>
-            <Eyebrow>Contact &amp; project enquiry</Eyebrow>
+            <Eyebrow>{eyebrow ?? "Contact &amp; project enquiry"}</Eyebrow>
             <h2 className="gi-text-balance mt-5 font-display text-[30px] font-extrabold leading-[1.12] text-white sm:text-[38px] lg:text-[42px]">
-              Let&apos;s talk about what you need to build
+              {title ?? "Let&apos;s talk about what you need to build"}
             </h2>
             <p className="gi-text-pretty mt-6 text-[16px] leading-relaxed text-white/60">
-              Whether you have a defined brief or an early idea, we are happy to
-              start with a conversation. We will ask the awkward questions early,
-              because that is what keeps projects on track.
+              {description ??
+                "Whether you have a defined brief or an early idea, we are happy to start with a conversation. We will ask the awkward questions early, because that is what keeps projects on track."}
             </p>
           </Reveal>
 

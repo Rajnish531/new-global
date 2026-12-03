@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Layers } from "lucide-react";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
-export function HomePortfolio() {
+export async function HomePortfolio({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
+  const projects = await getProjects();
   const [first, ...rest] = projects;
+  if (!first) return null;
 
   return (
     <section className="relative overflow-hidden bg-brand-cloud py-20 lg:py-28">
@@ -15,9 +21,12 @@ export function HomePortfolio() {
           <Reveal>
             <SectionHeading
               tone="light"
-              eyebrow="Selected work"
-              title="Every entry is labelled for exactly what it is"
-              description="Client projects published with permission, our own internal products, and concept demonstrations built on sample data to show how we design and build. Nothing is dressed up as a client result."
+              eyebrow={eyebrow ?? "Selected work"}
+              title={title ?? "Every entry is labelled for exactly what it is"}
+              description={
+                description ??
+                "Client projects published with permission, our own internal products, and concept demonstrations built on sample data to show how we design and build. Nothing is dressed up as a client result."
+              }
             />
           </Reveal>
           <Reveal delay={0.1}>

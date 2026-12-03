@@ -16,17 +16,24 @@ const MAX_PER_WINDOW = 5;
 
 /**
  * Basic in-memory throttle. Returns true when the request is allowed.
+ *
+ * `limit` and `windowMs` may be supplied to use a different budget; the
+ * public website forms keep the default of five requests per ten minutes.
  */
-export function allowRequest(key: string): boolean {
+export function allowRequest(
+  key: string,
+  limit: number = MAX_PER_WINDOW,
+  windowMs: number = WINDOW_MS,
+): boolean {
   const now = Date.now();
   const bucket = buckets.get(key);
 
   if (!bucket || bucket.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
     return true;
   }
 
-  if (bucket.count >= MAX_PER_WINDOW) {
+  if (bucket.count >= limit) {
     return false;
   }
 

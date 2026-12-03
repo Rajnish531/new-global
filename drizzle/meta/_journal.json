@@ -8,6 +8,48 @@
       "when": 1796188969470,
       "tag": "0000_early_shape",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796204914214,
+      "tag": "0001_cms_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796205101805,
+      "tag": "0002_blog_post_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796205408206,
+      "tag": "0003_pages_display_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796207247965,
+      "tag": "0004_lead_followups",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796207337667,
+      "tag": "0005_booking_slot_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796274875993,
+      "tag": "0006_session_id_length",
+      "breakpoints": true
     }
   ]
 }

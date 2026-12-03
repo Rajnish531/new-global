@@ -12,7 +12,7 @@ import {
   Smartphone,
   ShoppingBag,
 } from "lucide-react";
-import { services } from "@/data/services";
+import { getServices } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
 import { Eyebrow, SectionHeading } from "@/components/site/primitives";
 
@@ -29,7 +29,13 @@ const icons = [
   Megaphone,
 ];
 
-export function HomeServices() {
+export async function HomeServices({
+  eyebrow,
+  title,
+  description,
+}: { eyebrow?: string; title?: string; description?: string } = {}) {
+  const services = await getServices();
+
   return (
     <section className="relative overflow-hidden bg-ink py-20 lg:py-28">
       <div className="absolute inset-0 gi-grid-lines opacity-60" />
@@ -43,9 +49,12 @@ export function HomeServices() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
-              eyebrow="Our core services"
-              title="Everything you need to run and grow on technology"
-              description="Ten disciplines, one accountable team. Engage a single service or combine several into a complete programme."
+              eyebrow={eyebrow ?? "Our core services"}
+              title={title ?? "Everything you need to run and grow on technology"}
+              description={
+                description ??
+                "Ten disciplines, one accountable team. Engage a single service or combine several into a complete programme."
+              }
             />
           </Reveal>
           <Reveal delay={0.1}>

@@ -3,6 +3,7 @@ import type { Author } from "@/data/post-authors";
 import type { Industry } from "@/data/industries";
 import type { Project, ProjectScreen } from "@/data/projects";
 import type { Service, ServiceFaq } from "@/data/services";
+import type { PostLink } from "@/data/posts";
 
 /**
  * Safe shapes for every collection.
@@ -328,9 +329,24 @@ export type PostShape = {
   imageAlt: string;
   featured: boolean;
   author: Author;
-  body: { heading: string; paragraphs: string[]; links?: unknown[] }[];
-  references?: { label: string; href: string; external?: boolean }[];
+  body: { heading: string; paragraphs: string[]; links?: PostLink[] }[];
+  references?: PostLink[];
 };
+
+/** A list of safe links, dropping anything without a label and an address. */
+function linkList(value: unknown): PostLink[] {
+  if (!Array.isArray(value)) return [];
+  const result: PostLink[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const entry = item as Record<string, unknown>;
+    const label = asText(entry.label).trim();
+    const href = asText(entry.href).trim();
+    if (!label || !href) continue;
+    result.push({ label, href, external: entry.external === true });
+  }
+  return result;
+}
 
 /** Fill in every part of an article the owner has not written yet. */
 export function normalisePost(value: Partial<PostShape> & Record<string, unknown>): PostShape {
@@ -342,25 +358,16 @@ export function normalisePost(value: Partial<PostShape> & Record<string, unknown
         .map((section) => ({
           heading: asText(section.heading),
           paragraphs: textList(section.paragraphs),
-          ...(Array.isArray(section.links) ? { links: section.links } : {}),
+          ...(linkList(section.links).length
+            ? { links: linkList(section.links) }
+            : {}),
         }))
         .filter(
           (section) => section.heading.length > 0 || section.paragraphs.length > 0,
         )
     : [];
 
-  const references = Array.isArray(value.references)
-    ? value.references
-        .filter((reference): reference is Record<string, unknown> =>
-          Boolean(reference) && typeof reference === "object",
-        )
-        .map((reference) => ({
-          label: asText(reference.label),
-          href: asText(reference.href),
-          external: reference.external === true,
-        }))
-        .filter((reference) => reference.label && reference.href)
-    : [];
+  const references = linkList(value.references);
 
   return {
     slug: asText(value.slug),

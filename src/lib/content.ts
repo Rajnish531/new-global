@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import {
   blogCategories,
@@ -11,6 +11,7 @@ import {
   pages,
   pageSections,
   portfolioProjects,
+  seoMetadata,
   siteSettings,
 } from "@/lib/db/schema";
 import {
@@ -181,12 +182,29 @@ export async function getFooterNav(): Promise<FooterGroupShape[]> {
  * Services
  * ------------------------------------------------------------------ */
 
-function hydrate<T extends { slug: string }>(
-  row: { slug: string; content: unknown },
-  extra: Partial<T>,
-): T {
-  const stored = (row.content ?? {}) as Partial<T>;
-  return { ...stored, ...extra, slug: row.slug } as T;
+/**
+ * The picture shown when the owner has not chosen one. Keeping a single
+ * neutral image means a record created in the dashboard never renders a
+ * broken picture.
+ */
+export const DEFAULT_IMAGE = "/brand/global-infosoft-logo.jpg";
+
+function hydrateService(row: typeof cmsServices.$inferSelect): ServiceRecord {
+  const stored = (row.content ?? {}) as Record<string, unknown>;
+
+  return normaliseService({
+    ...stored,
+    slug: row.slug,
+    name: row.name,
+    navLabel: row.navLabel ?? row.name,
+    short: row.short ?? "",
+    tagline: row.tagline ?? "",
+    heroTitle: row.heroTitle ?? row.name,
+    heroIntro: row.heroIntro ?? "",
+    image: row.image ?? DEFAULT_IMAGE,
+    imageAlt: row.imageAlt ?? row.name,
+    accent: row.accent ?? "blue",
+  });
 }
 
 export async function getServices(): Promise<ServiceRecord[]> {
@@ -203,19 +221,7 @@ export async function getServices(): Promise<ServiceRecord[]> {
 
   if (!rows.length) return staticServices;
 
-  return rows.map((row) =>
-    hydrate<ServiceRecord>(row, {
-      name: row.name,
-      navLabel: row.navLabel ?? row.name,
-      short: row.short ?? "",
-      tagline: row.tagline ?? "",
-      heroTitle: row.heroTitle ?? row.name,
-      heroIntro: row.heroIntro ?? "",
-      image: row.image ?? "",
-      imageAlt: row.imageAlt ?? "",
-      accent: (row.accent ?? "blue") as ServiceRecord["accent"],
-    }),
-  );
+  return rows.map(hydrateService);
 }
 
 export async function getService(slug: string): Promise<ServiceRecord | null> {
@@ -238,22 +244,35 @@ export async function getService(slug: string): Promise<ServiceRecord | null> {
   const row = rows[0];
   if (!row) return staticServices.find((item) => item.slug === slug) ?? null;
 
-  return hydrate<ServiceRecord>(row, {
-    name: row.name,
-    navLabel: row.navLabel ?? row.name,
-    short: row.short ?? "",
-    tagline: row.tagline ?? "",
-    heroTitle: row.heroTitle ?? row.name,
-    heroIntro: row.heroIntro ?? "",
-    image: row.image ?? "",
-    imageAlt: row.imageAlt ?? "",
-    accent: (row.accent ?? "blue") as ServiceRecord["accent"],
-  });
+  return hydrateService(row);
 }
 
 /* ------------------------------------------------------------------ *
  * Industries
  * ------------------------------------------------------------------ */
+
+function hydrateIndustry(row: typeof cmsIndustries.$inferSelect): IndustryRecord {
+  const stored = (row.content ?? {}) as Record<string, unknown>;
+  const pick = (...values: unknown[]) => {
+    for (const value of values) {
+      if (typeof value === "string" && value.trim()) return value;
+    }
+    return "";
+  };
+
+  return normaliseIndustry({
+    ...stored,
+    slug: row.slug,
+    name: row.name,
+    navLabel: pick(stored.navLabel, row.name),
+    short: pick(stored.short, row.summary),
+    headline: pick(stored.headline, row.heroTitle, row.name),
+    intro: pick(stored.intro, row.heroIntro, row.summary),
+    image: row.image ?? DEFAULT_IMAGE,
+    imageAlt: row.imageAlt ?? row.name,
+    accent: row.accent ?? "blue",
+  });
+}
 
 export async function getIndustries(): Promise<IndustryRecord[]> {
   const rows = await safeQuery(
@@ -269,14 +288,7 @@ export async function getIndustries(): Promise<IndustryRecord[]> {
 
   if (!rows.length) return staticIndustries;
 
-  return rows.map((row) =>
-    hydrate<IndustryRecord>(row, {
-      name: row.name,
-      image: row.image ?? "",
-      imageAlt: row.imageAlt ?? "",
-      accent: (row.accent ?? "blue") as IndustryRecord["accent"],
-    }),
-  );
+  return rows.map(hydrateIndustry);
 }
 
 export async function getIndustry(
@@ -301,17 +313,34 @@ export async function getIndustry(
   const row = rows[0];
   if (!row) return staticIndustries.find((item) => item.slug === slug) ?? null;
 
-  return hydrate<IndustryRecord>(row, {
-    name: row.name,
-    image: row.image ?? "",
-    imageAlt: row.imageAlt ?? "",
-    accent: (row.accent ?? "blue") as IndustryRecord["accent"],
-  });
+  return hydrateIndustry(row);
 }
 
 /* ------------------------------------------------------------------ *
  * Portfolio
  * ------------------------------------------------------------------ */
+
+function hydrateProject(row: typeof portfolioProjects.$inferSelect): ProjectRecord {
+  const stored = (row.content ?? {}) as Record<string, unknown>;
+
+  return normaliseProject({
+    ...stored,
+    slug: row.slug,
+    name: row.name,
+    kind: row.kind,
+    kindLabel: row.kindLabel ?? "",
+    kindNote: row.kindNote ?? "",
+    sector: row.sector ?? "",
+    accent: row.accent ?? "blue",
+    summary: row.summary ?? "",
+    image: row.image ?? DEFAULT_IMAGE,
+    imageAlt: row.imageAlt ?? row.name,
+    challenge: row.challenge ?? "",
+    solution: row.solution ?? "",
+    outcome: row.outcome ?? "",
+    outcomeNote: row.outcomeNote ?? "",
+  });
+}
 
 export async function getProjects(): Promise<ProjectRecord[]> {
   const rows = await safeQuery(
@@ -327,23 +356,7 @@ export async function getProjects(): Promise<ProjectRecord[]> {
 
   if (!rows.length) return staticProjects;
 
-  return rows.map((row) =>
-    hydrate<ProjectRecord>(row, {
-      name: row.name,
-      kind: row.kind as ProjectRecord["kind"],
-      kindLabel: row.kindLabel ?? "",
-      kindNote: row.kindNote ?? "",
-      sector: row.sector ?? "",
-      accent: (row.accent ?? "blue") as ProjectRecord["accent"],
-      summary: row.summary ?? "",
-      image: row.image ?? "",
-      imageAlt: row.imageAlt ?? "",
-      challenge: row.challenge ?? "",
-      solution: row.solution ?? "",
-      outcome: row.outcome ?? "",
-      outcomeNote: row.outcomeNote ?? "",
-    }),
-  );
+  return rows.map(hydrateProject);
 }
 
 export async function getProject(slug: string): Promise<ProjectRecord | null> {
@@ -366,21 +379,7 @@ export async function getProject(slug: string): Promise<ProjectRecord | null> {
   const row = rows[0];
   if (!row) return staticProjects.find((item) => item.slug === slug) ?? null;
 
-  return hydrate<ProjectRecord>(row, {
-    name: row.name,
-    kind: row.kind as ProjectRecord["kind"],
-    kindLabel: row.kindLabel ?? "",
-    kindNote: row.kindNote ?? "",
-    sector: row.sector ?? "",
-    accent: (row.accent ?? "blue") as ProjectRecord["accent"],
-    summary: row.summary ?? "",
-    image: row.image ?? "",
-    imageAlt: row.imageAlt ?? "",
-    challenge: row.challenge ?? "",
-    solution: row.solution ?? "",
-    outcome: row.outcome ?? "",
-    outcomeNote: row.outcomeNote ?? "",
-  });
+  return hydrateProject(row);
 }
 
 /* ------------------------------------------------------------------ *
@@ -388,23 +387,36 @@ export async function getProject(slug: string): Promise<ProjectRecord | null> {
  * ------------------------------------------------------------------ */
 
 function postFromRow(row: typeof blogPosts.$inferSelect): PostRecord {
-  const stored = (row.content ?? {}) as Partial<PostRecord>;
-  return {
+  const stored = (row.content ?? {}) as Record<string, unknown>;
+
+  return normalisePost({
     ...stored,
     slug: row.slug,
     title: row.title,
     excerpt: row.excerpt ?? "",
     category: row.categorySlug ?? "",
     tags: row.tags ?? [],
-    date: row.publishedAt ? formatPublishedDate(row.publishedAt) : "",
+    date:
+      typeof stored.date === "string" && stored.date
+        ? stored.date
+        : row.publishedAt
+          ? formatPublishedDate(row.publishedAt)
+          : "",
     publishedAt: row.publishedAt ? row.publishedAt.toISOString() : "",
+    updatedAt:
+      typeof stored.updatedAt === "string" && stored.updatedAt
+        ? stored.updatedAt
+        : row.updatedAt
+          ? row.updatedAt.toISOString()
+          : undefined,
     readingTime: row.readingTime ?? "",
-    image: row.image ?? "",
-    imageAlt: row.imageAlt ?? "",
+    image: row.image ?? DEFAULT_IMAGE,
+    imageAlt: row.imageAlt ?? row.title,
     featured: row.featured,
-    body: row.body as PostRecord["body"],
-    references: row.references as PostRecord["references"],
-  } as PostRecord;
+    author: stored.author,
+    body: (row.body ?? []) as unknown,
+    references: (row.references ?? []) as unknown,
+  } as Partial<PostShape> & Record<string, unknown>);
 }
 
 export async function getPosts(): Promise<PostRecord[]> {
@@ -487,7 +499,10 @@ export async function getPostBundle(slug: string) {
   if (!post) return null;
 
   const index = allPosts.findIndex((item) => item.slug === post.slug);
-  const next = allPosts[(index + 1) % allPosts.length];
+  const next =
+    index >= 0 && allPosts.length > 1
+      ? allPosts[(index + 1) % allPosts.length]
+      : null;
 
   const related = allPosts
     .filter(
@@ -507,9 +522,79 @@ export async function getPostBundle(slug: string) {
 }
 
 /* ------------------------------------------------------------------ *
+ * SEO metadata
+ * ------------------------------------------------------------------ */
+
+export type SeoMetadataShape = {
+  seoTitle: string | null;
+  metaDescription: string | null;
+  canonicalUrl: string | null;
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogImage: string | null;
+  noindex: boolean;
+};
+
+/**
+ * The search listing the owner saved for one page.
+ *
+ * The `entityType` and `slug` must match what was chosen in the dashboard.
+ * Records may also be matched by their number, which is how a service or an
+ * article is normally linked.
+ */
+export async function getSeoMetadata(
+  entityType: string,
+  slug: string,
+  entityId?: number,
+): Promise<SeoMetadataShape | null> {
+  const rows = await safeQuery(
+    `seo metadata ${entityType} ${slug}`,
+    async () =>
+      await db
+        .select()
+        .from(seoMetadata)
+        .where(
+          and(
+            eq(seoMetadata.entityType, entityType),
+            entityId
+              ? or(
+                  eq(seoMetadata.slug, slug),
+                  eq(seoMetadata.entityId, entityId),
+                )
+              : eq(seoMetadata.slug, slug),
+          ),
+        )
+        .orderBy(desc(seoMetadata.updatedAt))
+        .limit(1),
+    [] as (typeof seoMetadata.$inferSelect)[],
+  );
+
+  const row = rows[0];
+  if (!row) return null;
+
+  return {
+    seoTitle: row.seoTitle,
+    metaDescription: row.metaDescription,
+    canonicalUrl: row.canonicalUrl,
+    ogTitle: row.ogTitle,
+    ogDescription: row.ogDescription,
+    ogImage: row.ogImage,
+    noindex: row.noindex,
+  };
+}
+
+/* ------------------------------------------------------------------ *
  * FAQs and testimonials
  * ------------------------------------------------------------------ */
 
+/**
+ * The questions shown on a page.
+ *
+ * A question belongs to the page named in its `pageSlug`, so a question saved
+ * for "/" appears on the homepage. Questions filed under the "company"
+ * category are shared, so they are shown on the homepage alongside its own.
+ * The static list is used only when the database holds no questions at all.
+ */
 export async function getFaqs(pageSlug?: string): Promise<FaqRecord[]> {
   const rows = await safeQuery(
     "faqs",
@@ -524,12 +609,14 @@ export async function getFaqs(pageSlug?: string): Promise<FaqRecord[]> {
 
   if (!rows.length) return staticCompanyFaqs;
 
-  const filtered = pageSlug
-    ? rows.filter((row) => row.pageSlug === pageSlug)
-    : rows;
-  if (!filtered.length) return staticCompanyFaqs;
+  const wanted = pageSlug ?? "/";
+  const matched = rows.filter(
+    (row) =>
+      row.pageSlug === wanted ||
+      (wanted === "/" && row.category?.toLowerCase() === "company"),
+  );
 
-  return filtered.map((row) => ({
+  return matched.map((row) => ({
     question: row.question,
     answer: row.answer,
   }));

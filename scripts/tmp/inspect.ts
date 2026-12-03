@@ -1,0 +1,15 @@
+import { db, pool } from "@/lib/db";
+import { pages, pageSections, navigationMenus, cmsFaqs, siteSettings, seoMetadata } from "@/lib/db/schema";
+const p = await db.select().from(pages);
+console.log("pages", p.map(r=>({id:r.id,slug:r.slug,status:r.status})));
+const s = await db.select().from(pageSections);
+console.log("sections", s.map(r=>({id:r.id,pageId:r.pageId,type:r.blockType,vis:r.isVisible,order:r.sortOrder})));
+const n = await db.select().from(navigationMenus);
+console.log("nav", n.map(r=>({id:r.id,loc:r.location,label:r.label,parent:r.parentId,vis:r.isVisible})));
+const f = await db.select().from(cmsFaqs);
+console.log("faqs", f.map(r=>({id:r.id,page:r.pageSlug,cat:r.category,st:r.status})));
+const ss = await db.select().from(siteSettings);
+console.log("settings", ss.map(r=>({k:r.key,g:r.group,v:r.value})));
+const seo = await db.select().from(seoMetadata);
+console.log("seo", seo.map(r=>({id:r.id,t:r.entityType,slug:r.slug,eid:r.entityId})));
+await pool.end();

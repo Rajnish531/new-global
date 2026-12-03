@@ -411,19 +411,24 @@ export default async function BlogPostPage({
             <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
             All articles
           </Link>
-          <Link href={`/blog/${next.slug}`} className="group inline-flex items-center gap-3 text-right">
-            <span>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
-                Read next
+          {next ? (
+            <Link
+              href={`/blog/${next.slug}`}
+              className="group inline-flex items-center gap-3 text-right"
+            >
+              <span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
+                  Read next
+                </span>
+                <span className="mt-1 block font-display text-[15.5px] font-bold text-ink transition-colors group-hover:text-brand-blue">
+                  {next.title}
+                </span>
               </span>
-              <span className="mt-1 block font-display text-[15.5px] font-bold text-ink transition-colors group-hover:text-brand-blue">
-                {next.title}
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 text-ink transition-colors group-hover:border-brand-blue group-hover:text-brand-blue">
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-            </span>
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 text-ink transition-colors group-hover:border-brand-blue group-hover:text-brand-blue">
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Link>
+            </Link>
+          ) : null}
         </div>
       </section>
 

@@ -55,7 +55,10 @@ export default async function ProjectPage({
   const accent = accentStyles[project.accent];
   const kindMeta = projectKindMeta[project.kind];
   const index = allProjects.findIndex((p) => p.slug === project.slug);
-  const next = allProjects[(index + 1) % allProjects.length];
+  const next =
+    index >= 0 && allProjects.length > 1
+      ? allProjects[(index + 1) % allProjects.length]
+      : null;
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Portfolio", href: "/portfolio" },
@@ -274,22 +277,24 @@ export default async function ProjectPage({
             <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
             All portfolio projects
           </Link>
-          <Link
-            href={`/portfolio/${next.slug}`}
-            className="group inline-flex items-center gap-3 text-right"
-          >
-            <span>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
-                Next entry
+          {next ? (
+            <Link
+              href={`/portfolio/${next.slug}`}
+              className="group inline-flex items-center gap-3 text-right"
+            >
+              <span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
+                  Next entry
+                </span>
+                <span className="mt-1 block font-display text-[16px] font-bold text-ink transition-colors group-hover:text-brand-blue">
+                  {next.name}
+                </span>
               </span>
-              <span className="mt-1 block font-display text-[16px] font-bold text-ink transition-colors group-hover:text-brand-blue">
-                {next.name}
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 text-ink transition-colors group-hover:border-brand-blue group-hover:text-brand-blue">
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-            </span>
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 text-ink transition-colors group-hover:border-brand-blue group-hover:text-brand-blue">
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Link>
+            </Link>
+          ) : null}
         </div>
       </section>
 
